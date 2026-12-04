@@ -13,6 +13,7 @@
     { "source": "/inventory", "destination": "/inventory.html" },
     { "source": "/pengeluaran", "destination": "/pengeluaran.html" },
     { "source": "/laporan", "destination": "/laporan.html" },
+    { "source": "/crm-reward", "destination": "/crm-reward.html" },
     { "source": "/jadwal", "destination": "/jadwal.html" },
     { "source": "/login", "destination": "/index.html" }
   ]

@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM &amp; Evaluasi Reward (ABC Multi-Kriteria) - Agung Jaya Listrik</title>
+    <script src="supabase-config.js"></script>
+    <script src="seed-data.js"></script>
+    <script src="supabase-sync.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        .card-dark { background: #fff; border: 1px solid #e2e8f0; }
+        .hero-banner { background: #fff; border: 1px solid #e2e8f0; border-top: 3px solid #dc2626; }
+        .dropdown-menu { display: none; position: absolute; right: 0; top: 100%; margin-top: 0.5rem; width: 220px; border-radius: 0.75rem; box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.18); z-index: 50; background: #fff; border: 1px solid #e2e8f0; }
+        .group:hover .dropdown-menu { display: block; }
+        .glass-input { background: #fff; border: 1px solid #cbd5e1; color: #1e293b; }
+        .glass-input:focus { border-color: #dc2626; outline: none; }
+        @media (max-width: 767px) {
+            .mobile-nav { scrollbar-width: none; }
+            .mobile-nav::-webkit-scrollbar { display: none; }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+
+    <!-- Navbar Utama -->
+    <header class="border-b border-slate-200 bg-white sticky top-0 z-50 px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-y-3">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center overflow-hidden p-1 border border-slate-200">
+                <img src="logoAJL.png" alt="Logo" class="w-full h-full object-contain">
+            </div>
+            <div>
+                <h1 class="font-bold text-sm tracking-wide text-slate-900">Agung Jaya Listrik</h1>
+                <p class="text-[10px] text-slate-500">Sistem CRM &amp; Klasifikasi ABC Multi-Kriteria</p>
+            </div>
+        </div>
+
+        <nav class="hidden lg:flex items-center space-x-1 text-sm font-medium">
+            <a href="dashboard.html" class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">Dashboard</a>
+            <a href="inventory.html" class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">Inventory</a>
+            <a href="jadwal.html" class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">Jadwal</a>
+            <a href="pengeluaran.html" class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">Pengeluaran</a>
+            <a href="laporan.html" class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">Laporan</a>
+            <a href="crm-reward.html" class="px-3.5 py-1.5 rounded-md bg-red-50 text-red-700 font-semibold transition">CRM &amp; Reward</a>
+            
+            <div class="relative group">
+                <button class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition flex items-center space-x-1.5">
+                    <span>Buat Dokumen</span><i class="fa-solid fa-chevron-down text-[10px]"></i>
+                </button>
+                <div class="dropdown-menu p-1.5 space-y-1 text-xs">
+                    <a href="sph.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Surat Penawaran Harga</a>
+                    <a href="invoice.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Invoice</a>
+                    <a href="surat-jalan.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Surat Jalan</a>
+                    <a href="po.html" class="block px-3.5 py-2 rounded-md hover:bg-slate-100 text-slate-600">Purchase Order</a>
+                </div>
+            </div>
+
+            <div class="relative group">
+                <button class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition flex items-center space-x-1.5">
+                    <span>Riwayat</span><i class="fa-solid fa-chevron-down text-[10px]"></i>
+                </button>
+                <div class="dropdown-menu p-1.5 space-y-1 text-xs">
+                    <a href="riwayat-sph.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Riwayat SPH</a>
+                    <a href="riwayat-invoice.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Riwayat Invoice</a>
+                    <a href="riwayat-surat-jalan.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Riwayat Surat Jalan</a>
+                    <a href="riwayat-po.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Riwayat PO</a>
+                </div>
+            </div>
+        </nav>
+
+        <a href="logout.html" class="px-3 py-1.5 rounded-md border border-slate-200 text-xs text-slate-600 hover:text-red-700 hover:bg-red-50 flex items-center space-x-2">
+            <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
+        </a>
+
+        <nav class="mobile-nav lg:hidden w-full overflow-x-auto flex items-center gap-1 border-t border-slate-100 pt-2 text-xs font-medium whitespace-nowrap">
+            <a href="dashboard.html" class="px-3 py-2 rounded-md text-slate-600">Dashboard</a>
+            <a href="inventory.html" class="px-3 py-2 rounded-md text-slate-600">Inventory</a>
+            <a href="crm-reward.html" class="px-3 py-2 rounded-md bg-red-50 text-red-700 font-semibold">CRM &amp; Reward</a>
+            <a href="sph.html" class="px-3 py-2 rounded-md text-slate-600">Buat SPH</a>
+            <a href="invoice.html" class="px-3 py-2 rounded-md text-slate-600">Buat Invoice</a>
+            <a href="riwayat-invoice.html" class="px-3 py-2 rounded-md text-slate-600">Riwayat Invoice</a>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 space-y-6">
+
+        <!-- Hero Banner -->
+        <div class="hero-banner rounded-xl p-5 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div>
+                <div class="inline-flex items-center space-x-2 text-xs font-semibold text-red-700 bg-red-50 px-2.5 py-1 rounded-full mb-2">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Visualisasi Hasil Riset • Data Riil Invoice 2026 (Jan – Nov)</span>
+                </div>
+                <h2 class="text-xl font-bold text-slate-900">Analisis Klasifikasi ABC Multi-Kriteria &amp; Evaluasi Reward Pelanggan</h2>
+                <p class="text-xs text-slate-500 mt-1">Mengelompokkan pelanggan B2B dengan pembobotan <em>Rank Sum</em>: <strong>Nilai Belanja (50%)</strong>, <strong>Frekuensi Order (33,3%)</strong>, dan <strong>Keaktifan Terakhir (16,7%)</strong> sebagai dasar rekomendasi kebijakan reward CRM.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+                <button onclick="switchMode('evaluasi')" id="btnModeEval" class="px-4 py-2 rounded-lg text-xs font-bold bg-red-700 text-white shadow-sm transition">
+                    <i class="fa-solid fa-award mr-1.5"></i>Evaluasi ABC &amp; Reward
+                </button>
+                <button onclick="switchMode('banding')" id="btnModeBanding" class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                    <i class="fa-solid fa-scale-balanced mr-1.5"></i>Bandingkan ABC Tunggal vs Multi-Kriteria
+                </button>
+            </div>
+        </div>
+
+        <!-- KPI Ringkasan -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="card-dark rounded-xl p-4 shadow-sm">
+                <div class="text-xs font-semibold text-slate-500 flex justify-between items-center">
+                    <span>Total Pelanggan &amp; Omset 2026</span>
+                    <i class="fa-solid fa-building text-slate-400"></i>
+                </div>
+                <div class="text-2xl font-bold text-slate-900 mt-2" id="kpiTotalCust">-</div>
+                <div class="text-[11px] text-slate-500 mt-1" id="kpiTotalOmset">-</div>
+            </div>
+            <div class="card-dark rounded-xl p-4 shadow-sm border-l-4 border-l-emerald-600">
+                <div class="text-xs font-semibold text-emerald-700 flex justify-between items-center">
+                    <span>Kelas A (Prioritas VIP / Reward)</span>
+                    <i class="fa-solid fa-crown text-emerald-600"></i>
+                </div>
+                <div class="text-2xl font-bold text-slate-900 mt-2" id="kpiKelasA">-</div>
+                <div class="text-[11px] text-slate-500 mt-1">Skor Multi-Kriteria &ge; 3,40</div>
+            </div>
+            <div class="card-dark rounded-xl p-4 shadow-sm border-l-4 border-l-amber-500">
+                <div class="text-xs font-semibold text-amber-700 flex justify-between items-center">
+                    <span>Kelas B (Potensial / Menengah)</span>
+                    <i class="fa-solid fa-star-half-stroke text-amber-500"></i>
+                </div>
+                <div class="text-2xl font-bold text-slate-900 mt-2" id="kpiKelasB">-</div>
+                <div class="text-[11px] text-slate-500 mt-1">Skor 2,20 – 3,39 (Kandidat Naik Kelas)</div>
+            </div>
+            <div class="card-dark rounded-xl p-4 shadow-sm border-l-4 border-l-red-600">
+                <div class="text-xs font-semibold text-red-700 flex justify-between items-center">
+                    <span>Perlu Follow-up / Klien Pasif</span>
+                    <i class="fa-solid fa-bell text-red-600"></i>
+                </div>
+                <div class="text-2xl font-bold text-slate-900 mt-2" id="kpiPasif">-</div>
+                <div class="text-[11px] text-slate-500 mt-1">Omset tinggi tapi &gt; 150 hari tidak order</div>
+            </div>
+        </div>
+
+        <!-- MODE 1: EVALUASI UTAMA & LOG REWARD -->
+        <div id="panelEvaluasi" class="space-y-6">
+            <!-- Grafik & Rumus Penjelasan -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <div class="card-dark rounded-xl p-5 shadow-sm lg:col-span-2">
+                    <h3 class="font-bold text-sm text-slate-900 mb-1">Sebaran Kelas Pelanggan (ABC Multi-Kriteria)</h3>
+                    <p class="text-xs text-slate-500 mb-3">Membandingkan jumlah pelanggan dan porsi kontribusi omset per kelas (Kelas A, B, C).</p>
+                    <div class="h-56">
+                        <canvas id="abcChart"></canvas>
+                    </div>
+                </div>
+                <div class="card-dark rounded-xl p-5 shadow-sm bg-slate-50/70 space-y-3">
+                    <h3 class="font-bold text-sm text-slate-900 flex items-center space-x-2">
+                        <i class="fa-solid fa-circle-info text-red-700"></i>
+                        <span>Rumus Penilaian ABC Multi-Kriteria</span>
+                    </h3>
+                    <div class="text-xs text-slate-600 space-y-2 leading-relaxed">
+                        <p>Setiap pelanggan dinilai skala <strong>1–5</strong> dengan bobot metode <em>Rank Sum</em> (3 kriteria berurut):</p>
+                        <ul class="list-disc pl-4 space-y-1">
+                            <li><strong>C1 Nilai Belanja (Rank 1 — Bobot 50,0%):</strong> Total rupiah seluruh invoice di tahun 2026.</li>
+                            <li><strong>C2 Frekuensi Order (Rank 2 — Bobot 33,3%):</strong> Jumlah pengulangan transaksi invoice.</li>
+                            <li><strong>C3 Keaktifan / Recency (Rank 3 — Bobot 16,7%):</strong> Jarak hari sejak transaksi terakhir (acuan 30 Nov 2026).</li>
+                        </ul>
+                        <div class="p-2.5 bg-white border border-slate-200 rounded-lg font-mono text-[11px] text-slate-800">
+                            Skor = (0,50 &times; M) + (0,333 &times; F) + (0,167 &times; R)
+                        </div>
+                        <div class="text-[11px] space-y-0.5 pt-1">
+                            <div><span class="font-bold text-emerald-700">Kelas A (&ge; 3,40):</span> Layak Reward VIP B2B</div>
+                            <div><span class="font-bold text-amber-700">Kelas B (2,20–3,39):</span> Apresiasi / Retensi</div>
+                            <div><span class="font-bold text-slate-600">Kelas C (&lt; 2,20):</span> Promosi Reguler</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabel Pelanggan Lengkap -->
+            <section class="card-dark rounded-xl p-5 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-base">Daftar Pelanggan &amp; Evaluasi Pemberian Reward</h3>
+                        <p class="text-xs text-slate-500">Sumber: 44 Invoice Asli PT Agung Jaya Listrik (Januari – November 2026) setelah penyeragaman nama entitas.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input id="cariCust" type="text" oninput="renderTables()" placeholder="Cari nama pelanggan..." class="glass-input rounded-lg px-3 py-1.5 text-xs w-48">
+                        <select id="filterKelas" onchange="renderTables()" class="glass-input rounded-lg px-3 py-1.5 text-xs font-semibold">
+                            <option value="ALL">Semua Kelas (A, B, C)</option>
+                            <option value="A">Hanya Kelas A</option>
+                            <option value="B">Hanya Kelas B</option>
+                            <option value="C">Hanya Kelas C</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                                <th class="p-2.5 text-center w-10">No</th>
+                                <th class="p-2.5 text-left">Nama Pelanggan B2B</th>
+                                <th class="p-2.5 text-right">Total Belanja (M)</th>
+                                <th class="p-2.5 text-center">Freq (F)</th>
+                                <th class="p-2.5 text-center">Terakhir Order (R)</th>
+                                <th class="p-2.5 text-center">Skor (M, F, R)</th>
+                                <th class="p-2.5 text-center">Skor Akhir</th>
+                                <th class="p-2.5 text-center">Kelas</th>
+                                <th class="p-2.5 text-left">Rekomendasi Kebijakan CRM / Reward</th>
+                                <th class="p-2.5 text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="crmTableBody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Riwayat Pemberian Reward -->
+            <section class="card-dark rounded-xl p-5 shadow-sm space-y-3">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-base">Riwayat Evaluasi &amp; Pemberian Reward Pelanggan</h3>
+                        <p class="text-xs text-slate-500">Catatan reward B2B atau tindak lanjut retensi yang telah disetujui manajemen.</p>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                                <th class="p-2.5 text-left">Tanggal Evaluasi</th>
+                                <th class="p-2.5 text-left">Nama Pelanggan</th>
+                                <th class="p-2.5 text-center">Kelas</th>
+                                <th class="p-2.5 text-left">Bentuk Reward / Program Retensi B2B</th>
+                                <th class="p-2.5 text-left">Catatan Manajemen</th>
+                                <th class="p-2.5 text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rewardLogBody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- MODE 2: PERBANDINGAN ABC TUNGGAL VS MULTI-KRITERIA -->
+        <section id="panelBanding" class="hidden card-dark rounded-xl p-5 shadow-sm space-y-4">
+            <div class="border-b border-slate-100 pb-3">
+                <h3 class="font-bold text-slate-900 text-base">Perbandingan ABC Konvensional (1 Kriteria) vs ABC Multi-Kriteria</h3>
+                <p class="text-xs text-slate-500 mt-1">Menunjukkan bagaimana pendekatan multi-kriteria mencegah kesalahan pemberian reward pada pelanggan yang hanya bertransaksi besar di awal tahun lalu pasif.</p>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse border border-slate-200">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700">
+                            <th class="border border-slate-200 p-2 text-left">Nama Pelanggan</th>
+                            <th class="border border-slate-200 p-2 text-right">Total Omset 2026</th>
+                            <th class="border border-slate-200 p-2 text-center">Porsi (%)</th>
+                            <th class="border border-slate-200 p-2 text-center">Kumulatif (%)</th>
+                            <th class="border border-slate-200 p-2 text-center bg-slate-200/70">Kelas ABC Tunggal<br><span class="text-[10px] font-normal">(Hanya Uang)</span></th>
+                            <th class="border border-slate-200 p-2 text-center">Freq &amp; Terakhir Order</th>
+                            <th class="border border-slate-200 p-2 text-center bg-red-50 text-red-800">Kelas ABC Multi-Kriteria<br><span class="text-[10px] font-normal">(Uang + Freq + Aktif)</span></th>
+                            <th class="border border-slate-200 p-2 text-left">Analisis Perubahan Kelas</th>
+                        </tr>
+                    </thead>
+                    <tbody id="compareTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL BERI REWARD / TINDAK LANJUT -->
+    <div id="rewardModal" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl max-w-md w-full p-5 shadow-xl space-y-4 border border-slate-200">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <h3 class="font-bold text-slate-900 text-base">Catat Evaluasi &amp; Reward Pelanggan</h3>
+                <button onclick="tutupModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="font-bold text-slate-600 block mb-1">Pelanggan Terpilih</label>
+                    <input id="mNama" type="text" readonly class="glass-input w-full rounded-lg px-3 py-2 bg-slate-50 font-bold text-slate-900">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="font-bold text-slate-600 block mb-1">Kelas ABC Multi-Kriteria</label>
+                        <input id="mKelas" type="text" readonly class="glass-input w-full rounded-lg px-3 py-2 bg-slate-50 font-bold">
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-600 block mb-1">Tanggal Evaluasi</label>
+                        <input id="mTgl" type="date" value="2026-11-30" class="glass-input w-full rounded-lg px-3 py-2">
+                    </div>
+                </div>
+                <div>
+                    <label class="font-bold text-slate-600 block mb-1">Pilihan Program Reward / Retensi B2B</label>
+                    <select id="mJenis" class="glass-input w-full rounded-lg px-3 py-2 font-medium">
+                        <option value="Diskon Khusus Proyek 3% + Prioritas Stok">Diskon Khusus Proyek 3% + Prioritas Stok (VIP)</option>
+                        <option value="Kelonggaran Termin Tempo Pembayaran 30 Hari">Kelonggaran Termin Tempo Pembayaran 30 Hari</option>
+                        <option value="Gratis Ongkos Kirim Pengiriman Jabodetabek">Gratis Ongkos Kirim Armada Toko</option>
+                        <option value="Bingkisan Apresiasi &amp; Cashback Akhir Tahun">Bingkisan Apresiasi &amp; Cashback Akhir Tahun</option>
+                        <option value="Follow-Up Reaktivasi &amp; Penawaran Harga Baru">Follow-Up Reaktivasi &amp; Penawaran Harga Baru (Win-Back)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="font-bold text-slate-600 block mb-1">Catatan Manajemen / Pemilik</label>
+                    <textarea id="mCatatan" rows="2" placeholder="Contoh: Disetujui oleh pemilik untuk order proyek kuartal berikutnya..." class="glass-input w-full rounded-lg px-3 py-2"></textarea>
+                </div>
+            </div>
+            <div class="flex justify-end space-x-2 pt-2 border-t border-slate-100">
+                <button onclick="tutupModal()" class="px-4 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
+                <button onclick="simpanReward()" class="px-4 py-2 rounded-lg bg-red-700 hover:bg-red-800 text-white text-xs font-bold shadow-sm">Simpan Evaluasi Reward</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 44 Invoice Asli Tahun 2026 PT Agung Jaya Listrik (Januari - November 2026)
+        // Nama pelanggan ganda telah diseragamkan pada tahap Data Cleaning (misal Pak Akin -> Bapak Akin)
+        const REAL_INVOICES_2026 = [
+            { no: "INV/01/1/2026", tgl: "2026-01-03", nama: "Bapak Len", total: 38264000 },
+            { no: "INV/02/1/2026", tgl: "2026-01-22", nama: "Bapak Len", total: 34680000 },
+            { no: "INV/03/1/2026", tgl: "2026-01-28", nama: "Bapak Len", total: 6600000 },
+            { no: "INV/04/1/2026", tgl: "2026-01-24", nama: "Bapak Len", total: 5000000 },
+            { no: "INV/001/01/2026", tgl: "2026-01-27", nama: "Bapak Akin", total: 12975000 },
+            { no: "INV/002/01/2026", tgl: "2026-01-14", nama: "PT Utama Mulya Jaya", total: 11680000 },
+            { no: "INV/001/01/2026", tgl: "2026-01-27", nama: "PT Utama Mulya Jaya", total: 7750000 },
+            { no: "INV/005/01/2026", tgl: "2026-01-30", nama: "Bapak Len", total: 2250000 },
+            { no: "INV/01/02/2026", tgl: "2026-02-12", nama: "PT Republika Mandiri Energi", total: 9600000 },
+            { no: "INV/001/02/2026", tgl: "2026-02-09", nama: "Pak Azwar", total: 1750000 },
+            { no: "INV/001/02/2026", tgl: "2026-02-20", nama: "PT Mutiara Tebing Indah", total: 45600000 },
+            { no: "INV/004/02/2026", tgl: "2026-02-03", nama: "PT Rifan Jaya Mandiri", total: 341940800 },
+            { no: "INV/003/02/2026", tgl: "2026-02-03", nama: "PT Rifan Jaya Mandiri", total: 85431700 },
+            { no: "INV/001/03/2026", tgl: "2026-03-06", nama: "Pak Irwan", total: 3179520 },
+            { no: "INV/001/03/2026", tgl: "2026-03-04", nama: "CV Sibolga Mitra Sarana", total: 37500000 },
+            { no: "INV/001/04/2026", tgl: "2026-04-06", nama: "PT Nusa Jaya Mandiri", total: 4250000 },
+            { no: "INV/001/04/2026", tgl: "2026-04-15", nama: "Pak Ambrizal", total: 43790000 },
+            { no: "INV/002/04/2026", tgl: "2026-04-17", nama: "PT Nusa Jaya Mandiri", total: 10520000 },
+            { no: "INV/001/05/2026", tgl: "2026-05-04", nama: "PT Bina Bahana Gemilang", total: 977000 },
+            { no: "INV/001/05/2026", tgl: "2026-05-18", nama: "PT Cahaya Megah Makmur", total: 30380000 },
+            { no: "INV/002/05/2026", tgl: "2026-05-28", nama: "Pak Prananda Pratama", total: 17545000 },
+            { no: "INV/001/06/2026", tgl: "2026-06-04", nama: "PT High Volt Technology", total: 29600000 },
+            { no: "INV/002/06/2026", tgl: "2026-06-01", nama: "Bapak Akin", total: 6750000 },
+            { no: "INV/003/06/2026", tgl: "2026-06-17", nama: "Pak Anggi", total: 8240000 },
+            { no: "INV/001/06/2026", tgl: "2026-06-15", nama: "Sinar Gemilang Sejahtera", total: 7800000 },
+            { no: "INV/001/07/2026", tgl: "2026-07-06", nama: "PT Surya Witajaya Pres", total: 11840000 },
+            { no: "INV/002/07/2026", tgl: "2026-07-09", nama: "PT Mega Mitra Abadi", total: 8400000 },
+            { no: "INV/003/07/2026", tgl: "2026-07-28", nama: "PT Mega Mitra Abadi", total: 5600000 },
+            { no: "INV/001/08/2026", tgl: "2026-07-31", nama: "PT Mega Mitra Abadi", total: 6950000 },
+            { no: "INV/002/08/2026", tgl: "2026-08-08", nama: "PT Mega Mitra Abadi", total: 11900000 },
+            { no: "INV/001/08/2026", tgl: "2026-08-13", nama: "PT Bangun Mega Pertiwi", total: 8900000 },
+            { no: "INV/002/08/2026", tgl: "2026-08-07", nama: "Pak Eko", total: 3629000 },
+            { no: "INV/001/08/2026", tgl: "2026-08-07", nama: "Bpk Syafei", total: 42500000 },
+            { no: "INV/001/09/2026", tgl: "2026-08-26", nama: "Bapak Akin", total: 9792500 },
+            { no: "INV/001/09/2026", tgl: "2026-09-02", nama: "Pak Prananda Pratama", total: 17150000 },
+            { no: "INV/001/09/2026", tgl: "2026-09-01", nama: "Pak Agus", total: 4265000 },
+            { no: "INV/002/09/2026", tgl: "2026-09-11", nama: "PT Mega Mitra Abadi", total: 2450000 },
+            { no: "INV/003/09/2026", tgl: "2026-09-23", nama: "PT Mega Mitra Abadi", total: 28000000 },
+            { no: "INV/001/10/2026", tgl: "2026-09-30", nama: "Pak Nelson", total: 8910000 },
+            { no: "INV/001/10/2026", tgl: "2026-10-05", nama: "PT Mega Mitra Abadi", total: 28000000 },
+            { no: "INV/002/10/2026", tgl: "2026-10-14", nama: "Pak Indra", total: 700000 },
+            { no: "INV/001/09/2026", tgl: "2026-10-23", nama: "Pak Prananda Pratama", total: 17150000 },
+            { no: "INV/003/10/2026", tgl: "2026-10-29", nama: "Pak Nelson", total: 4320000 },
+            { no: "INV/001/11/2026", tgl: "2026-11-19", nama: "Pak Mahyudin Lubis", total: 2820000 }
+        ];
+
+        const REF_DATE = new Date("2026-11-30T00:00:00");
+        let processedCustomers = [];
+        let chartInstance = null;
+
+        // Seed log reward awal
+        const DEFAULT_LOGS = [
+            { tgl: "2026-11-20", nama: "PT Mega Mitra Abadi", kelas: "A", jenis: "Diskon Khusus Proyek 3% + Prioritas Stok", catatan: "Order rutin 7x sepanjang Jul–Okt 2026; disetujui menjadi klien prioritas.", status: "Diberikan" },
+            { tgl: "2026-11-22", nama: "Pak Prananda Pratama", kelas: "A", jenis: "Kelonggaran Termin Tempo Pembayaran 30 Hari", catatan: "Pelanggan aktif proyek berkelanjutan.", status: "Disetujui" },
+            { tgl: "2026-11-25", nama: "PT Rifan Jaya Mandiri", kelas: "B", jenis: "Follow-Up Reaktivasi & Penawaran Harga Baru", catatan: "Omset terbesar namun belum transaksi ulang sejak Februari 2026.", status: "Dijadwalkan" }
+        ];
+
+        function getLogs() {
+            const raw = localStorage.getItem("data_crm_rewards");
+            if (!raw) {
+                localStorage.setItem("data_crm_rewards", JSON.stringify(DEFAULT_LOGS));
+                return DEFAULT_LOGS;
+            }
+            return JSON.parse(raw);
+        }
+
+        const rp = n => "Rp " + Number(n || 0).toLocaleString("id-ID");
+
+        function scoreM(m) {
+            if (m >= 50000000) return 5;
+            if (m >= 30000000) return 4;
+            if (m >= 15000000) return 3;
+            if (m >= 5000000) return 2;
+            return 1;
+        }
+        function scoreF(f) {
+            if (f >= 5) return 5;
+            if (f === 4) return 4;
+            if (f === 3) return 3;
+            if (f === 2) return 2;
+            return 1;
+        }
+        function scoreR(days) {
+            if (days <= 45) return 5;
+            if (days <= 90) return 4;
+            if (days <= 150) return 3;
+            if (days <= 240) return 2;
+            return 1;
+        }
+
+        function processData() {
+            const map = {};
+            let totalOmset = 0;
+
+            REAL_INVOICES_2026.forEach(inv => {
+                totalOmset += inv.total;
+                const d = new Date(inv.tgl + "T00:00:00");
+                if (!map[inv.nama]) {
+                    map[inv.nama] = { nama: inv.nama, freq: 0, monetary: 0, lastDate: d, lastStr: inv.tgl };
+                }
+                map[inv.nama].freq += 1;
+                map[inv.nama].monetary += inv.total;
+                if (d > map[inv.nama].lastDate) {
+                    map[inv.nama].lastDate = d;
+                    map[inv.nama].lastStr = inv.tgl;
+                }
+            });
+
+            // Hitung ABC Tunggal (berdasarkan kumulatif omset)
+            const byMonetary = Object.values(map).sort((a, b) => b.monetary - a.monetary);
+            let cum = 0;
+            byMonetary.forEach(c => {
+                const porsi = (c.monetary / totalOmset) * 100;
+                const prevCum = cum;
+                cum += porsi;
+                c.porsi = porsi;
+                c.cum = cum;
+                c.kelasTunggal = prevCum < 75 ? "A" : (prevCum < 95 ? "B" : "C");
+
+                // Hitung ABC Multi-Kriteria (Rank Sum: M 3/6=50%, F 2/6=33.3%, R 1/6=16.7%)
+                const diffDays = Math.max(0, Math.round((REF_DATE - c.lastDate) / 86400000));
+                c.recency = diffDays;
+                c.sm = scoreM(c.monetary);
+                c.sf = scoreF(c.freq);
+                c.sr = scoreR(diffDays);
+                c.mcScore = (0.5 * c.sm) + ((2/6) * c.sf) + ((1/6) * c.sr);
+                c.kelasMC = c.mcScore >= 3.40 ? "A" : (c.mcScore >= 2.20 ? "B" : "C");
+
+                if (c.kelasMC === "A" && c.sr >= 3) {
+                    c.rekomendasi = "Reward VIP: Diskon Proyek 3–5% & Prioritas Stok";
+                    c.pasif = false;
+                } else if (c.monetary >= 30000000 && c.recency > 150) {
+                    c.rekomendasi = "Peringatan Pasif: Wajib Follow-Up & Penawaran Reaktivasi";
+                    c.pasif = true;
+                } else if (c.kelasMC === "B") {
+                    c.rekomendasi = "Apresiasi Retensi: Gratis Ongkir / Fleksibilitas Tempo";
+                    c.pasif = false;
+                } else {
+                    c.rekomendasi = "Edukasi Katalog & Penawaran Promo Berkala";
+                    c.pasif = false;
+                }
+            });
+
+            processedCustomers = byMonetary.sort((a, b) => b.mcScore - a.mcScore || b.monetary - a.monetary);
+
+            // KPI Update
+            document.getElementById("kpiTotalCust").innerText = processedCustomers.length + " Pelanggan";
+            document.getElementById("kpiTotalOmset").innerText = "44 Invoice • " + rp(totalOmset);
+            document.getElementById("kpiKelasA").innerText = processedCustomers.filter(c => c.kelasMC === "A").length + " Pelanggan";
+            document.getElementById("kpiKelasB").innerText = processedCustomers.filter(c => c.kelasMC === "B").length + " Pelanggan";
+            document.getElementById("kpiPasif").innerText = processedCustomers.filter(c => c.pasif).length + " Pelanggan";
+
+            renderChart();
+            renderTables();
+            renderLogs();
+            renderCompareTable(byMonetary);
+        }
+
+        function renderChart() {
+            const countA = processedCustomers.filter(c => c.kelasMC === "A").length;
+            const countB = processedCustomers.filter(c => c.kelasMC === "B").length;
+            const countC = processedCustomers.filter(c => c.kelasMC === "C").length;
+
+            const omA = processedCustomers.filter(c => c.kelasMC === "A").reduce((s, c) => s + c.monetary, 0) / 1e6;
+            const omB = processedCustomers.filter(c => c.kelasMC === "B").reduce((s, c) => s + c.monetary, 0) / 1e6;
+            const omC = processedCustomers.filter(c => c.kelasMC === "C").reduce((s, c) => s + c.monetary, 0) / 1e6;
+
+            const ctx = document.getElementById("abcChart").getContext("2d");
+            if (chartInstance) chartInstance.destroy();
+            chartInstance = new Chart(ctx, {
+                type: "bar",
+                data: {
+                    labels: [`Kelas A (${countA} Klien)`, `Kelas B (${countB} Klien)`, `Kelas C (${countC} Klien)`],
+                    datasets: [{
+                        label: "Total Kontribusi Omset (Juta Rp)",
+                        data: [Math.round(omA * 10) / 10, Math.round(omB * 10) / 10, Math.round(omC * 10) / 10],
+                        backgroundColor: ["#16a34a", "#f59e0b", "#64748b"],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, title: { display: true, text: "Juta Rupiah" } } }
+                }
+            });
+        }
+
+        function kelasBadge(k) {
+            if (k === "A") return `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">Kelas A</span>`;
+            if (k === "B") return `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold">Kelas B</span>`;
+            return `<span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-bold">Kelas C</span>`;
+        }
+
+        function renderTables() {
+            const q = document.getElementById("cariCust").value.toLowerCase();
+            const fk = document.getElementById("filterKelas").value;
+
+            const list = processedCustomers.filter(c => {
+                const matchName = c.nama.toLowerCase().includes(q);
+                const matchKelas = fk === "ALL" || c.kelasMC === fk;
+                return matchName && matchKelas;
+            });
+
+            document.getElementById("crmTableBody").innerHTML = list.map((c, idx) => `
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="p-2.5 text-center font-semibold text-slate-500">${idx + 1}</td>
+                    <td class="p-2.5 font-bold text-slate-900">
+                        ${c.nama}
+                        ${c.pasif ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-red-100 text-red-700 text-[10px] font-bold">Pasif</span>` : ""}
+                    </td>
+                    <td class="p-2.5 text-right font-mono font-semibold text-slate-800">${rp(c.monetary)}</td>
+                    <td class="p-2.5 text-center font-bold">${c.freq}x</td>
+                    <td class="p-2.5 text-center text-slate-600">${c.lastStr}<br><span class="text-[10px] text-slate-400">(${c.recency} hr lalu)</span></td>
+                    <td class="p-2.5 text-center font-mono text-[11px]">(${c.sm}, ${c.sf}, ${c.sr})</td>
+                    <td class="p-2.5 text-center font-bold text-red-700 text-sm">${c.mcScore.toFixed(2)}</td>
+                    <td class="p-2.5 text-center">${kelasBadge(c.kelasMC)}</td>
+                    <td class="p-2.5 text-slate-600 max-w-xs">${c.rekomendasi}</td>
+                    <td class="p-2.5 text-center">
+                        <button onclick="bukaModal('${c.nama.replace(/'/g, "\\'")}', '${c.kelasMC}')" class="px-3 py-1 rounded-md bg-slate-800 hover:bg-slate-900 text-white text-[11px] font-semibold transition">
+                            <i class="fa-solid fa-gift mr-1"></i>Evaluasi
+                        </button>
+                    </td>
+                </tr>
+            `).join("");
+        }
+
+        function renderCompareTable(byMonetary) {
+            document.getElementById("compareTableBody").innerHTML = byMonetary.map(c => {
+                let ket = "Kelas Konsisten";
+                if (c.kelasTunggal !== c.kelasMC) {
+                    ket = c.kelasMC === "A" && c.kelasTunggal !== "A"
+                        ? `<span class="text-emerald-700 font-bold">Naik ke Kelas A</span> (Aktif &amp; order rutin ${c.freq}x)`
+                        : `<span class="text-red-700 font-bold">Turun ke Kelas ${c.kelasMC}</span> (Sudah ${c.recency} hari tidak order)`;
+                }
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="border border-slate-200 p-2 font-bold text-slate-900">${c.nama}</td>
+                        <td class="border border-slate-200 p-2 text-right font-mono">${rp(c.monetary)}</td>
+                        <td class="border border-slate-200 p-2 text-center">${c.porsi.toFixed(1)}%</td>
+                        <td class="border border-slate-200 p-2 text-center">${c.cum.toFixed(1)}%</td>
+                        <td class="border border-slate-200 p-2 text-center bg-slate-50">${kelasBadge(c.kelasTunggal)}</td>
+                        <td class="border border-slate-200 p-2 text-center">${c.freq}x (${c.recency} hr)</td>
+                        <td class="border border-slate-200 p-2 text-center bg-red-50/30">${kelasBadge(c.kelasMC)} <span class="text-[11px] font-bold ml-1">(${c.mcScore.toFixed(2)})</span></td>
+                        <td class="border border-slate-200 p-2">${ket}</td>
+                    </tr>`;
+            }).join("");
+        }
+
+        function renderLogs() {
+            const logs = getLogs();
+            document.getElementById("rewardLogBody").innerHTML = logs.map(l => `
+                <tr>
+                    <td class="p-2.5 text-slate-600">${l.tgl}</td>
+                    <td class="p-2.5 font-bold text-slate-900">${l.nama}</td>
+                    <td class="p-2.5 text-center">${kelasBadge(l.kelas)}</td>
+                    <td class="p-2.5 font-semibold text-slate-800">${l.jenis}</td>
+                    <td class="p-2.5 text-slate-600">${l.catatan || "-"}</td>
+                    <td class="p-2.5 text-center"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold text-[11px]">${l.status}</span></td>
+                </tr>
+            `).join("");
+        }
+
+        function switchMode(mode) {
+            const isEval = mode === "evaluasi";
+            document.getElementById("panelEvaluasi").classList.toggle("hidden", !isEval);
+            document.getElementById("panelBanding").classList.toggle("hidden", isEval);
+            document.getElementById("btnModeEval").className = isEval
+                ? "px-4 py-2 rounded-lg text-xs font-bold bg-red-700 text-white shadow-sm transition"
+                : "px-4 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+            document.getElementById("btnModeBanding").className = !isEval
+                ? "px-4 py-2 rounded-lg text-xs font-bold bg-red-700 text-white shadow-sm transition"
+                : "px-4 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        }
+
+        function bukaModal(nama, kelas) {
+            document.getElementById("mNama").value = nama;
+            document.getElementById("mKelas").value = "Kelas " + kelas;
+            document.getElementById("mCatatan").value = "";
+            document.getElementById("rewardModal").classList.remove("hidden");
+        }
+        function tutupModal() {
+            document.getElementById("rewardModal").classList.add("hidden");
+        }
+        function simpanReward() {
+            const logs = getLogs();
+            logs.unshift({
+                tgl: document.getElementById("mTgl").value || "2026-11-30",
+                nama: document.getElementById("mNama").value,
+                kelas: document.getElementById("mKelas").value.replace("Kelas ", ""),
+                jenis: document.getElementById("mJenis").value,
+                catatan: document.getElementById("mCatatan").value,
+                status: "Disetujui"
+            });
+            localStorage.setItem("data_crm_rewards", JSON.stringify(logs));
+            tutupModal();
+            renderLogs();
+        }
+
+        processData();
+    </script>
+</body>
+</html>
