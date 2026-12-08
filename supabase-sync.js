@@ -56,7 +56,7 @@
 
     async function pushKeyToCloud(key, parsedValue) {
         if (!isConfigured) return false;
-        setStatusUI('syncing', 'Menyimpan ke Cloud...');
+        setStatusUI('syncing', 'Menyimpan...');
         try {
             const res = await fetch(`${SUPABASE_URL}/rest/v1/app_store?on_conflict=key`, {
                 method: 'POST',
@@ -65,7 +65,7 @@
                 body: JSON.stringify([{ key: key, data: parsedValue }])
             });
             if (!res.ok) throw new Error('HTTP ' + res.status);
-            setStatusUI('ok', 'Supabase Terhubung');
+            setStatusUI('ok', 'Tersinkron');
             return true;
         } catch (err) {
             console.warn('[Supabase Sync] Gagal menyimpan key', key, err);
@@ -130,14 +130,14 @@
             setStatusUI('offline', 'Mode Lokal (Supabase Belum Diisi)');
             return;
         }
-        setStatusUI('syncing', 'Menyinkronkan Supabase...');
+        setStatusUI('syncing', 'Menyinkronkan...');
         try {
             const rows = await fetchCloudRows();
             if (!Array.isArray(rows) || rows.length === 0) {
                 // Pertama kali connect Supabase: upload seluruh data lokal agar tidak hilang
                 await migrateLocalToCloud();
                 initialSyncDone = true;
-                setStatusUI('ok', 'Data Lokal Diunggah ke Supabase');
+                setStatusUI('ok', 'Tersinkron');
                 return;
             }
 
@@ -185,7 +185,11 @@
             }
 
             initialSyncDone = true;
-            setStatusUI('ok', 'Supabase Terhubung');
+            setStatusUI('ok', 'Tersinkron');
+
+            // Rapikan data dari cloud (total = jumlah item, nomor rujukan SPH, dll.).
+            // Perubahan otomatis ikut tersimpan kembali ke Supabase.
+            try { if (window.ajlRepairData && window.ajlRepairData()) changed = true; } catch (e) { console.warn('[AJL] Perbaikan data gagal:', e); }
 
             if (changed) {
                 const lastReload = Number(sessionStorage.getItem('ajl_last_sync_reload') || 0);
@@ -272,17 +276,23 @@
                 </div>
                 <button type="button" onclick="document.getElementById('ajlSyncMenu').classList.toggle('hidden')" class="flex items-center space-x-2 bg-white/95 backdrop-blur border border-slate-200 shadow-sm hover:shadow px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-700">
                     <span id="ajlSyncDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
-                    <span id="ajlSyncLabel">${isConfigured ? 'Menghubungkan Supabase...' : 'Mode Lokal (Belum Diatur)'}</span>
+                    <span id="ajlSyncLabel">${isConfigured ? 'Menghubungkan...' : 'Mode Lokal'}</span>
                 </button>
             </div>
         `;
-        document.body.appendChild(wrap);
+        const slot = document.getElementById('ajlSyncSlot');
+        if (slot) {
+            wrap.className = 'in-topbar print:hidden no-print';
+            slot.appendChild(wrap);
+        } else {
+            document.body.appendChild(wrap);
+        }
     }
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => {
-            injectFloatingWidget();
-            syncFromCloud();
+            // ditunda sebentar agar topbar (assets/ajl-core.js) sudah terpasang
+            setTimeout(() => { injectFloatingWidget(); syncFromCloud(); }, 0);
         });
     } else {
         injectFloatingWidget();

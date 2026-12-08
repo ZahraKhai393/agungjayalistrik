@@ -8,6 +8,9 @@
     <script src="seed-data.js"></script>
     <script src="supabase-sync.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/ajl.css">
+    <script src="assets/ajl-core.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         .card-dark { background: #fff; border: 1px solid #e2e8f0; }
@@ -21,71 +24,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-800" id="bodyTag">
-
-    <!-- NAVBAR UTAMA -->
-    <header class="border-b border-slate-200 bg-white sticky top-0 z-50 px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-y-3">
-        <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center overflow-hidden p-1 border border-slate-200">
-                <img src="logoAJL.png" alt="Logo" class="w-full h-full object-contain">
-            </div>
-            <div>
-                <h1 class="font-bold text-sm tracking-wide text-slate-900">Agung Jaya Listrik</h1>
-                <p class="text-[10px] text-slate-500">Invoice &amp; Dokumen</p>
-            </div>
-        </div>
-
-        <nav class="hidden lg:flex items-center space-x-1 text-sm font-medium">
-            <a href="dashboard.html" class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">Dashboard</a>
-            <a href="inventory.html" class="px-3.5 py-1.5 rounded-md bg-red-50 text-red-700 font-semibold">Inventory</a>
-            <a href="jadwal.html" class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">Jadwal</a>
-            <a href="pengeluaran.html" class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">Pengeluaran</a>
-            <a href="laporan.html" class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">Laporan</a>
-            
-            <div class="relative group">
-                <button class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition flex items-center space-x-1.5">
-                    <span>Buat Dokumen</span><i class="fa-solid fa-chevron-down text-[10px]"></i>
-                </button>
-                <div class="dropdown-menu p-1.5 space-y-1 text-xs">
-                    <a href="sph.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Surat Penawaran Harga</a>
-                    <a href="invoice.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Invoice</a>
-                    <a href="surat-jalan.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Surat Jalan</a>
-                    <a href="po.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Purchase Order</a>
-                </div>
-            </div>
-
-            <div class="relative group">
-                <button class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition flex items-center space-x-1.5">
-                    <span>Riwayat</span><i class="fa-solid fa-chevron-down text-[10px]"></i>
-                </button>
-                <div class="dropdown-menu p-1.5 space-y-1 text-xs">
-                    <a href="riwayat-sph.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Riwayat SPH</a>
-                    <a href="riwayat-invoice.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Riwayat Invoice</a>
-                    <a href="riwayat-surat-jalan.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Riwayat Surat Jalan</a>
-                    <a href="riwayat-po.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Riwayat PO</a>
-                </div>
-            </div>
-        </nav>
-
-        <a href="logout.html" class="px-3 py-1.5 rounded-md border border-slate-200 text-xs text-slate-600 hover:text-red-700 hover:bg-red-50 flex items-center space-x-2">
-            <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
-        </a>
-        <nav class="mobile-nav lg:hidden w-full overflow-x-auto flex items-center gap-1 border-t border-slate-100 pt-2 text-xs font-medium whitespace-nowrap">
-            <a href="dashboard.html" class="px-3 py-2 rounded-md text-slate-600">Dashboard</a>
-            <a href="inventory.html" class="px-3 py-2 rounded-md bg-red-50 text-red-700 font-semibold">Inventory</a>
-            <a href="jadwal.html" class="px-3 py-2 rounded-md text-slate-600">Jadwal</a>
-            <a href="pengeluaran.html" class="px-3 py-2 rounded-md text-slate-600">Pengeluaran</a>
-            <a href="laporan.html" class="px-3 py-2 rounded-md text-slate-600">Laporan</a>
-            <a href="sph.html" class="px-3 py-2 rounded-md text-slate-600">Buat SPH</a>
-            <a href="invoice.html" class="px-3 py-2 rounded-md text-slate-600">Buat Invoice</a>
-            <a href="surat-jalan.html" class="px-3 py-2 rounded-md text-slate-600">Surat Jalan</a>
-            <a href="po.html" class="px-3 py-2 rounded-md text-slate-600">Buat PO</a>
-            <a href="riwayat-sph.html" class="px-3 py-2 rounded-md text-slate-600">Riwayat SPH</a>
-            <a href="riwayat-invoice.html" class="px-3 py-2 rounded-md text-slate-600">Riwayat Invoice</a>
-            <a href="riwayat-surat-jalan.html" class="px-3 py-2 rounded-md text-slate-600">Riwayat Surat Jalan</a>
-            <a href="riwayat-po.html" class="px-3 py-2 rounded-md text-slate-600">Riwayat PO</a>
-        </nav>
-    </header>
+<body class="ajl-app min-h-screen text-slate-800" id="bodyTag">
 
     <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -114,12 +53,14 @@
                             <th class="py-3.5 px-6 text-center">Stok Tersedia</th>
                             <th class="py-3.5 px-6">Satuan</th>
                             <th class="py-3.5 px-6 text-right">Harga Satuan</th>
+                            <th class="py-3.5 px-6 text-right">Nilai Persediaan</th>
                             <th class="py-3.5 px-6 text-center">Aksi</th>
                         </tr>
                     </thead>
                     <tbody id="tabelInventory" class="divide-y divide-slate-100 text-slate-700">
                         <!-- Data dimuat dinamis -->
                     </tbody>
+                    <tfoot id="footInventory" class="bg-slate-50 border-t border-slate-200 text-slate-900"></tfoot>
                 </table>
             </div>
         </div>
@@ -247,19 +188,28 @@
 
         function renderInventory() {
             const tbody = document.getElementById('tabelInventory');
+            const foot = document.getElementById('footInventory');
+            if (!inventoryList.length) {
+                tbody.innerHTML = '<tr><td colspan="7" class="py-10 text-center text-slate-400">Belum ada material. Klik "Tambah Barang".</td></tr>';
+                foot.innerHTML = '';
+                return;
+            }
             tbody.innerHTML = inventoryList.map((item, index) => `
                 <tr class="hover:bg-slate-50 transition">
-                    <td class="py-3.5 px-6 font-mono text-slate-400">${index + 1}</td>
-                    <td class="py-3.5 px-6 font-semibold text-slate-900">${item.nama}</td>
-                    <td class="py-3.5 px-6 text-center font-bold ${item.stok > 10 ? 'text-emerald-700' : 'text-amber-700'}">${item.stok}</td>
-                    <td class="py-3.5 px-6 text-slate-600">${item.satuan}</td>
-                    <td class="py-3.5 px-6 text-right font-mono font-medium text-slate-800">Rp ${Number(item.harga).toLocaleString('id-ID')}</td>
-                    <td class="py-3.5 px-6 text-center">
+                    <td class="py-3.5 px-6 text-slate-400">${index + 1}</td>
+                    <td class="py-3.5 px-6 font-semibold text-slate-900">${AJL.esc(item.nama)}</td>
+                    <td class="py-3.5 px-6 text-center font-bold ${item.stok > 10 ? 'text-emerald-700' : (item.stok > 0 ? 'text-amber-700' : 'text-red-700')}">${AJL.angka(item.stok)}${item.stok <= 0 ? ' <span class="ml-1 text-[10px] font-semibold text-red-700 bg-red-50 px-1.5 py-0.5 rounded">Habis</span>' : ''}</td>
+                    <td class="py-3.5 px-6 text-slate-600">${AJL.esc(item.satuan)}</td>
+                    <td class="py-3.5 px-6 text-right font-medium text-slate-800 whitespace-nowrap">${AJL.rp(item.harga)}</td>
+                    <td class="py-3.5 px-6 text-right font-semibold text-slate-900 whitespace-nowrap">${AJL.rp((Number(item.stok) || 0) * (Number(item.harga) || 0))}</td>
+                    <td class="py-3.5 px-6 text-center whitespace-nowrap">
                         <button onclick="bukaModalBarang(${item.id})" class="text-slate-400 hover:text-slate-700 mr-3" title="Edit barang"><i class="fa-solid fa-pen"></i></button>
-                        <button onclick="hapusBarang(${item.id})" class="text-slate-400 hover:text-red-600" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+                        <button onclick="hapusBarang(${item.id})" class="text-slate-400 hover:text-red-600" title="Hapus"><i class="fa-solid fa-trash-can"></i></button>
                     </td>
                 </tr>
             `).join('');
+            const totalNilai = inventoryList.reduce((t, i) => t + (Number(i.stok) || 0) * (Number(i.harga) || 0), 0);
+            foot.innerHTML = `<tr><td colspan="5" class="py-3.5 px-6 font-semibold">Total nilai persediaan (${inventoryList.length} jenis material)</td><td class="py-3.5 px-6 text-right font-bold whitespace-nowrap">${AJL.rp(totalNilai)}</td><td></td></tr>`;
         }
 
         function bukaModalBarang(id) {

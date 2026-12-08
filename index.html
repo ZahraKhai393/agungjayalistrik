@@ -7,6 +7,7 @@
     <script src="supabase-config.js"></script>
     <script src="seed-data.js"></script>
     <script src="supabase-sync.js"></script>
+    <script>try { if (JSON.parse(localStorage.getItem('sesi_aktif'))) location.replace('dashboard.html'); } catch (e) {}</script>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,17 +51,15 @@
     <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-rose-500/10 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-slate-200/30 rounded-full blur-3xl pointer-events-none"></div>
 
-    
+    <!-- Container Utama Login Card -->
     <main class="w-full max-w-[440px] relative z-10">
         
-       
+        <!-- Kartu Login -->
         <div class="login-card rounded-3xl p-7 sm:p-10 relative">
             
-           
+            <!-- Header Brand & Logo -->
             <div class="flex flex-col items-center text-center mb-8">
-                <div class="w-20 h-20 bg-white rounded-2xl flex items-center justify-center shadow-md mb-4 border border-slate-100 p-2.5 transform hover:scale-105 transition-transform duration-300">
-                    <img src="logoAJL.png" alt="Logo Agung Jaya Listrik" class="w-full h-full object-contain">
-                </div>
+                <img src="assets/logo-ajl.png" alt="Logo Agung Jaya Listrik" class="h-12 w-auto mb-5">
                 <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-red-700 text-[11px] font-semibold mb-2 border border-red-100">
                     <i class="fa-solid fa-bolt text-red-600 text-[10px]"></i>
                     <span>Sistem Administrasi Dokumen & Transaksi</span>
@@ -80,8 +79,8 @@
                             <i class="fa-regular fa-envelope"></i>
                         </span>
                         <input type="email" id="inputEmail" required 
-                            placeholder="admin@agungjayalistrik.com" 
-                            value="admin@agungjayalistrik.com"
+                            placeholder="nama@agungjayalistrik.com" 
+                            value=""
                             class="login-input w-full rounded-xl py-3 pl-10 pr-4 text-xs font-medium placeholder-slate-400">
                     </div>
                 </div>
@@ -98,7 +97,7 @@
                         </span>
                         <input type="password" id="inputPassword" required 
                             placeholder="••••••••" 
-                            value="admin123"
+                            value=""
                             class="login-input w-full rounded-xl py-3 pl-10 pr-11 text-xs font-medium placeholder-slate-400">
                         <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3.5 text-slate-400 hover:text-slate-600 p-1 focus:outline-none" title="Lihat Kata Sandi">
                             <i id="iconTogglePass" class="fa-regular fa-eye text-xs"></i>
@@ -124,7 +123,7 @@
 
             <!-- Quick Account Selector (Fitur Demo & Figma Prototyping) -->
             <div class="mt-6 pt-5 border-t border-slate-100">
-                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider text-center mb-2.5">Pilih Akun Demo (Prototype)</p>
+                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider text-center mb-2.5">Akun demo · kata sandi admin123</p>
                 <div class="grid grid-cols-2 gap-2 text-[11px]">
                     <button type="button" onclick="pilihAkun('agung@agungjayalistrik.com', 'admin123', 'Direktur Utama')" class="role-chip p-2 rounded-xl bg-slate-50 hover:bg-red-50 hover:border-red-200 border border-slate-200 text-left">
                         <div class="font-bold text-slate-800 flex items-center gap-1.5">
@@ -143,11 +142,7 @@
                 </div>
             </div>
 
-            <!-- Jaminan Keamanan -->
-            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
-                <i class="fa-solid fa-shield-halved text-emerald-600 text-xs"></i>
-                <span>Enkripsi Sesi 256-bit & Penyimpanan Lokal Aman</span>
-            </div>
+            <p class="mt-6 pt-4 border-t border-slate-100 text-center text-[11px] text-slate-400">&copy; PT Agung Jaya Listrik &middot; Jakarta</p>
 
         </div>
 
@@ -263,14 +258,25 @@
                 return;
             }
 
+
+
+            // Akun demo (prototipe tanpa server autentikasi)
+            const AKUN = {
+                'agung@agungjayalistrik.com': { nama: 'Agung Praditya', role: 'Direktur Utama', sandi: 'admin123' },
+                'trisha@agungjayalistrik.com': { nama: 'Trisha Indriyani', role: 'Admin Operasional', sandi: 'admin123' }
+            };
+            const akun = AKUN[email.toLowerCase()];
+            if (!akun || akun.sandi !== password) {
+                showToast('Email atau kata sandi salah.', 'error', 1800);
+                return;
+            }
+            const userName = akun.nama;
+            const userRole = akun.role;
+
             // Tampilkan state loading
             btn.disabled = true;
             btnTeks.textContent = 'Memverifikasi Kredensial...';
             btnIcon.className = 'fa-solid fa-circle-notch fa-spin text-xs';
-
-            // Simpan info sesi login di localStorage
-            const userName = email.includes('trisha') ? 'Trisha Indriyani' : 'Agung Praditya';
-            const userRole = email.includes('trisha') ? 'Admin Operasional' : 'Direktur Utama';
             const sesi = {
                 nama: userName,
                 email: email,

@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Riwayat SPH - Agung Jaya Listrik</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/ajl.css">
+    <script src="assets/ajl-core.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="supabase-config.js"></script>
     <script src="seed-data.js"></script>
@@ -23,71 +26,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-800">
-
-    <!-- NAVBAR UTAMA -->
-    <header class="border-b border-slate-200 bg-white sticky top-0 z-50 px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-y-3">
-        <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center overflow-hidden p-1 border border-slate-200">
-                <img src="logoAJL.png" alt="Logo" class="w-full h-full object-contain">
-            </div>
-            <div>
-                <h1 class="font-bold text-sm tracking-wide text-slate-900">Agung Jaya Listrik</h1>
-                <p class="text-[10px] text-slate-500">Invoice &amp; Dokumen</p>
-            </div>
-        </div>
-
-        <nav class="hidden lg:flex items-center space-x-1 text-sm font-medium">
-            <a href="dashboard.html" class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">Dashboard</a>
-            <a href="inventory.html" class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">Inventory</a>
-            <a href="jadwal.html" class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">Jadwal</a>
-            <a href="pengeluaran.html" class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">Pengeluaran</a>
-            <a href="laporan.html" class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">Laporan</a>
-            
-            <div class="relative group">
-                <button class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition flex items-center space-x-1.5">
-                    <span>Buat Dokumen</span><i class="fa-solid fa-chevron-down text-[10px]"></i>
-                </button>
-                <div class="dropdown-menu p-1.5 space-y-1 text-xs">
-                    <a href="sph.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Surat Penawaran Harga</a>
-                    <a href="invoice.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Invoice</a>
-                    <a href="surat-jalan.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Surat Jalan</a>
-                    <a href="po.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Purchase Order</a>
-                </div>
-            </div>
-
-            <div class="relative group">
-                <button class="px-3.5 py-1.5 rounded-md bg-red-50 text-red-700 font-semibold transition flex items-center space-x-1.5">
-                    <span>Riwayat</span><i class="fa-solid fa-chevron-down text-[10px]"></i>
-                </button>
-                <div class="dropdown-menu p-1.5 space-y-1 text-xs">
-                    <a href="riwayat-sph.html" class="block px-3 py-2 rounded-md bg-red-50 text-red-700 font-semibold">Riwayat SPH</a>
-                    <a href="riwayat-invoice.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Riwayat Invoice</a>
-                    <a href="riwayat-surat-jalan.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Riwayat Surat Jalan</a>
-                    <a href="riwayat-po.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Riwayat PO</a>
-                </div>
-            </div>
-        </nav>
-
-        <a href="logout.html" class="px-3 py-1.5 rounded-md border border-slate-200 text-xs text-slate-600 hover:text-red-700 hover:bg-red-50 flex items-center space-x-2">
-            <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
-        </a>
-        <nav class="mobile-nav lg:hidden w-full overflow-x-auto flex items-center gap-1 border-t border-slate-100 pt-2 text-xs font-medium whitespace-nowrap">
-            <a href="dashboard.html" class="px-3 py-2 rounded-md text-slate-600">Dashboard</a>
-            <a href="inventory.html" class="px-3 py-2 rounded-md text-slate-600">Inventory</a>
-            <a href="jadwal.html" class="px-3 py-2 rounded-md text-slate-600">Jadwal</a>
-            <a href="pengeluaran.html" class="px-3 py-2 rounded-md text-slate-600">Pengeluaran</a>
-            <a href="laporan.html" class="px-3 py-2 rounded-md text-slate-600">Laporan</a>
-            <a href="sph.html" class="px-3 py-2 rounded-md text-slate-600">Buat SPH</a>
-            <a href="invoice.html" class="px-3 py-2 rounded-md text-slate-600">Buat Invoice</a>
-            <a href="surat-jalan.html" class="px-3 py-2 rounded-md text-slate-600">Surat Jalan</a>
-            <a href="po.html" class="px-3 py-2 rounded-md text-slate-600">Buat PO</a>
-            <a href="riwayat-sph.html" class="px-3 py-2 rounded-md bg-red-50 text-red-700 font-semibold">Riwayat SPH</a>
-            <a href="riwayat-invoice.html" class="px-3 py-2 rounded-md text-slate-600">Riwayat Invoice</a>
-            <a href="riwayat-surat-jalan.html" class="px-3 py-2 rounded-md text-slate-600">Riwayat Surat Jalan</a>
-            <a href="riwayat-po.html" class="px-3 py-2 rounded-md text-slate-600">Riwayat PO</a>
-        </nav>
-    </header>
+<body class="ajl-app min-h-screen text-slate-800">
 
     <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -113,7 +52,9 @@
                 <option value="Batal">Batal</option>
             </select>
             <select id="urutan" onchange="terapkanFilter()" class="glass-input rounded-xl px-3.5 py-2.5 text-xs text-slate-800">
-                <option value="asli">Urutan: sesuai data</option>
+                <option value="terbaru">Urutan: terbaru</option>
+                <option value="terlama">Urutan: terlama</option>
+                <option value="nilai">Urutan: nilai terbesar</option>
                 <option value="prioritas">Urutan: prioritas follow-up</option>
             </select>
         </div>
@@ -123,13 +64,12 @@
                 <table class="w-full text-left border-collapse text-xs">
                     <thead>
                         <tr class="border-b border-slate-200 text-slate-500 uppercase text-[10px] tracking-wider bg-slate-50 font-semibold">
-                            <th class="py-3.5 px-6 w-12 text-center">#</th>
-                            <th class="py-3.5 px-6">Nomor SPH</th>
-                            <th class="py-3.5 px-6">Nama Perusahaan</th>
-                            <th class="py-3.5 px-6">Tanggal</th>
-                            <th class="py-3.5 px-6 text-center">Status</th>
-                            <th class="py-3.5 px-6 text-center">Prioritas</th>
-                            <th class="py-3.5 px-6 text-center">Aksi</th>
+                            <th class="py-3.5 px-5">Nomor &amp; Tanggal</th>
+                            <th class="py-3.5 px-5">Pelanggan</th>
+                            <th class="py-3.5 px-5 text-right">Nilai</th>
+                            <th class="py-3.5 px-5 text-center">Status</th>
+                            <th class="py-3.5 px-5 text-center">Prioritas</th>
+                            <th class="py-3.5 px-5 text-right">Aksi</th>
                         </tr>
                     </thead>
                     <tbody id="tabelBody" class="divide-y divide-slate-100 text-slate-700"></tbody>
@@ -397,7 +337,7 @@
         function badgeStatus(status) {
             if (status === 'Deal') return '<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full text-[10px] font-bold">Deal</span>';
             if (status === 'Batal') return '<span class="bg-red-50 text-red-700 border border-red-200 px-2.5 py-1 rounded-full text-[10px] font-bold">Batal</span>';
-            return '<span class="bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-full text-[10px] font-bold">Menunggu Deal</span>';
+            return '<span class="bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-full text-[10px] font-bold">Menunggu</span>';
         }
         function badgePrioritas(p) {
             if (!p) return '<span class="text-slate-400">-</span>';
@@ -413,7 +353,7 @@
             document.getElementById('jumlahData').innerText = `${data.length} penawaran harga ditemukan`;
 
             if (data.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-10 text-slate-400">Belum ada riwayat SPH yang sesuai. Silakan buat SPH terlebih dahulu.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-10 text-slate-400">Belum ada riwayat SPH yang sesuai. Silakan buat SPH terlebih dahulu.</td></tr>`;
                 return;
             }
 
@@ -423,34 +363,20 @@
                 const p = hitungPrioritas(item, petaWin);
                 const jmlFu = item.followups.length;
                 html += `
-                    <tr class="hover:bg-slate-50 transition">
-                        <td class="py-3.5 px-6 text-center text-slate-400 font-mono">${index + 1}</td>
-                        <td class="py-3.5 px-6 font-bold text-slate-900 font-mono">${esc(item.no)}</td>
-                        <td class="py-3.5 px-6 font-semibold text-slate-900">${esc(item.perusahaan)}</td>
-                        <td class="py-3.5 px-6 text-slate-600">${esc(item.tanggal)}</td>
-                        <td class="py-3.5 px-6 text-center">${badgeStatus(item.status)}</td>
-                        <td class="py-3.5 px-6 text-center">${badgePrioritas(p)}</td>
-                        <td class="py-3.5 px-6 text-center">
-                            <div class="flex items-center justify-center space-x-1.5">
-                                <button onclick="editSPH(${item.id})" class="bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 px-2.5 py-1.5 rounded-lg text-[10px] font-semibold transition" title="Edit SPH: Ubah barang, harga, atau customer">
-                                    <i class="fa-solid fa-pen-to-square mr-1"></i> Edit
-                                </button>
-                                <button onclick="bukaModal(${item.id})" class="bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 px-2.5 py-1.5 rounded-lg text-[10px] font-semibold transition" title="Status dan riwayat follow-up">
-                                    <i class="fa-solid fa-phone-volume mr-1"></i> Follow-up${jmlFu ? ' (' + jmlFu + ')' : ''}
-                                </button>
-                                ${item.status === 'Menunggu' ? `
-                                <button onclick="prediksiSPH(${item.id})" class="bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 px-2.5 py-1.5 rounded-lg text-[10px] font-semibold transition" title="Prediksi peluang konversi penawaran yang sedang berjalan">
-                                    <i class="fa-solid fa-chart-pie mr-1"></i> Prediksi SPH
-                                </button>` : ''}
-                                <button onclick="prosesDokumen(${item.id}, 'invoice')" class="bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 px-2.5 py-1.5 rounded-lg text-[10px] font-semibold transition" title="Customer Setuju: Ubah langsung ke Invoice">
-                                    <i class="fa-solid fa-file-invoice mr-1"></i> Buat Invoice
-                                </button>
-                                <button onclick="prosesDokumen(${item.id}, 'surat-jalan')" class="bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 px-2.5 py-1.5 rounded-lg text-[10px] font-semibold transition" title="Kirim Barang: Buat Surat Jalan">
-                                    <i class="fa-solid fa-truck mr-1"></i> Surat Jalan
-                                </button>
-                                <button onclick="hapusItem(${item.id})" class="text-slate-400 hover:text-red-600 p-1.5" title="Hapus SPH">
-                                    <i class="fa-solid fa-trash text-xs"></i>
-                                </button>
+                    <tr class="hover:bg-slate-50/70 transition">
+                        <td class="py-3 px-5 whitespace-nowrap"><div class="font-semibold text-slate-900">${esc(item.no)}</div><div class="text-xs text-slate-500">${esc(formatTanggal(item.tanggalISO || item.tanggal))}</div></td>
+                        <td class="py-3 px-5"><div class="font-medium text-slate-900">${esc(item.perusahaan)}</div><div class="text-xs text-slate-500">${(item.items || []).length} item${jmlFu ? ' · ' + jmlFu + ' follow-up' : ''}</div></td>
+                        <td class="py-3 px-5 text-right font-semibold text-slate-900 whitespace-nowrap">Rp ${(getNilai(item) || 0).toLocaleString('id-ID')}</td>
+                        <td class="py-3 px-5 text-center whitespace-nowrap">${badgeStatus(item.status)}</td>
+                        <td class="py-3 px-5 text-center">${badgePrioritas(p)}</td>
+                        <td class="py-3 px-5">
+                            <div class="flex items-center justify-end gap-1.5">
+                                <button onclick="bukaModal(${item.id})" class="h-8 px-2.5 inline-flex items-center gap-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50" title="Ubah status & catat follow-up"><i class="fa-solid fa-phone-volume text-slate-400"></i>Follow-up</button>
+                                ${item.status === 'Menunggu' ? `<button onclick="prediksiSPH(${item.id})" class="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition" title="Prediksi peluang deal"><i class="fa-solid fa-chart-pie"></i></button>` : ''}
+                                <button onclick="editSPH(${item.id})" class="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition" title="Edit / cetak SPH"><i class="fa-solid fa-pen"></i></button>
+                                <button onclick="prosesDokumen(${item.id}, 'invoice')" class="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition" title="Terbitkan invoice"><i class="fa-solid fa-file-invoice-dollar"></i></button>
+                                <button onclick="prosesDokumen(${item.id}, 'surat-jalan')" class="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition" title="Buat surat jalan"><i class="fa-solid fa-truck-fast"></i></button>
+                                <button onclick="hapusItem(${item.id})" class="w-8 h-8 inline-flex items-center justify-center rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50" title="Hapus SPH"><i class="fa-solid fa-trash-can"></i></button>
                             </div>
                         </td>
                     </tr>
@@ -470,6 +396,10 @@
                 (st === 'semua' || i.status === st)
             );
 
+            const tglKey = i => String(i.tanggalISO || '') + String(i.no || '').split('/')[0].padStart(4, '0');
+            if (urut === 'terbaru') data = data.slice().sort((a, b) => tglKey(b).localeCompare(tglKey(a)));
+            if (urut === 'terlama') data = data.slice().sort((a, b) => tglKey(a).localeCompare(tglKey(b)));
+            if (urut === 'nilai') data = data.slice().sort((a, b) => getNilai(b) - getNilai(a));
             if (urut === 'prioritas') {
                 const petaWin = hitungWinRate(semua);
                 const skorDari = i => { const p = hitungPrioritas(i, petaWin); return p ? p.skor : -1; };
@@ -606,6 +536,18 @@
 
         // ===== Modal Konversi SPH ke Invoice (Custom Modern Modal) =====
         function bukaModalKonversiInvoice(item) {
+            const sudahAda = (JSON.parse(localStorage.getItem('data_invoice')) || []).find(iv => (iv.sphId && iv.sphId === item.id) || (iv.noSPH && iv.noSPH === item.no));
+            if (sudahAda && !item._lanjutDuplikat) {
+                showConfirmModal({
+                    judul: 'Invoice sudah pernah dibuat',
+                    pesan: `SPH ${esc(item.no)} sudah memiliki invoice ${esc(sudahAda.no)}. Buat invoice tambahan?`,
+                    icon: 'fa-triangle-exclamation',
+                    warnaIcon: 'text-amber-500',
+                    teksOK: 'Tetap Buat',
+                    onConfirm: () => bukaModalKonversiInvoice(Object.assign({}, item, { _lanjutDuplikat: true }))
+                });
+                return;
+            }
             let modal = document.getElementById('modalKonversiInvoice');
             if (!modal) {
                 modal = document.createElement('div');
@@ -663,11 +605,11 @@
             const bln = String(d.getMonth() + 1).padStart(2, '0');
             const thn = d.getFullYear();
             
+            // Nomor invoice berurutan per bulan (sama dengan generator di halaman Invoice): INV/NNN/BB/TTTT
             let maks = 0;
             invList.forEach(iv => {
-                const noStr = String(iv.no || '');
-                const m = noStr.match(/INV\/(\d+)/i) || noStr.match(/\/(\d+)\//) || noStr.match(/(\d{3})/);
-                if (m) {
+                const m = String(iv.no || '').match(/INV\/(\d+)\/(\d{1,2})\/(\d{4})/i);
+                if (m && Number(m[2]) === d.getMonth() + 1 && Number(m[3]) === thn) {
                     const val = parseInt(m[1], 10);
                     if (!isNaN(val) && val > maks) maks = val;
                 }
@@ -688,7 +630,7 @@
                 alamat: item.alamat || '',
                 tanggalISO: tglNow,
                 tanggal: formatTanggal(d),
-                bank: 'BCA 123-456-7890 (PT Agung Jaya Listrik)',
+                bank: AJL.company.rekening,
                 status: 'Belum Lunas',
                 dp: 0,
                 items: (item.items && item.items.length) ? JSON.parse(JSON.stringify(item.items)) : [],
@@ -847,7 +789,9 @@
                 // Kalkulasi simulasi instan (menggunakan parameter yang sama persis)
                 let prob = 50;
                 if (repeatOrder) prob += 20;
-                if (jmlFu >= 2) prob += 15;
+                if (jmlFu === 1) prob += 8;
+                else if (jmlFu === 2) prob += 15;
+                else if (jmlFu >= 3) prob += 20;
                 if (lamaTunggu <= 7) prob += 15;
                 else if (lamaTunggu > 20) prob -= 20;
                 if (kategori === 'Kontraktor' || kategori === 'Toko Listrik') prob += 10;

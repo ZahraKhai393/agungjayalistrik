@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Persediaan (EOQ &amp; ROP) - Agung Jaya Listrik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="seed-data.js"></script>
+    <script src="api-client.js"></script>
+    <style>
+        .card-dark { background: #fff; border: 1px solid #e2e8f0; }
+        .hero-banner { background: #fff; border: 1px solid #e2e8f0; border-top: 3px solid #dc2626; }
+        .dropdown-menu { display: none; position: absolute; right: 0; top: 100%; margin-top: 0.5rem; width: 220px; border-radius: 0.75rem; box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.18); z-index: 50; background: #fff; border: 1px solid #e2e8f0; }
+        .group:hover .dropdown-menu { display: block; }
+        .glass-input { background: #fff; border: 1px solid #cbd5e1; color: #1e293b; }
+        .glass-input:focus { border-color: #dc2626; outline: none; }
+        @media (max-width: 767px) {
+            .mobile-nav { scrollbar-width: none; }
+            .mobile-nav::-webkit-scrollbar { display: none; }
+        }
+        @media print {
+            header, .no-print { display: none !important; }
+            body { background: #fff !important; }
+            main { max-width: 100% !important; padding: 0 !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+
+    <!-- NAVBAR UTAMA -->
+    <header class="border-b border-slate-200 bg-white sticky top-0 z-50 px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-y-3">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center overflow-hidden p-1 border border-slate-200">
+                <img src="logoAJL.png" alt="Logo" class="w-full h-full object-contain">
+            </div>
+            <div>
+                <h1 class="font-bold text-sm tracking-wide text-slate-900">Agung Jaya Listrik</h1>
+                <p class="text-[10px] text-slate-500">Invoice &amp; Dokumen</p>
+            </div>
+        </div>
+
+        <nav class="hidden lg:flex items-center space-x-1 text-sm font-medium">
+            <a href="dashboard.html" class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">Dashboard</a>
+            <a href="inventory.html" class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">Inventory</a>
+            <div class="relative group">
+                <button class="px-3.5 py-1.5 rounded-md bg-red-50 text-red-700 font-semibold transition flex items-center space-x-1.5">
+                    <span>Analisis Persediaan</span><i class="fa-solid fa-chevron-down text-[10px]"></i>
+                </button>
+                <div class="dropdown-menu p-1.5 space-y-1 text-xs">
+                    <a href="analisis-persediaan.html?tab=dashboard" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Dashboard Persediaan</a>
+                    <a href="analisis-persediaan.html?tab=permintaan" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Riwayat Permintaan</a>
+                    <a href="analisis-persediaan.html?tab=eoq" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Perhitungan EOQ</a>
+                    <a href="analisis-persediaan.html?tab=rop" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Monitoring ROP &amp; Stok</a>
+                    <a href="analisis-persediaan.html?tab=laporan" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Laporan Persediaan</a>
+                </div>
+            </div>
+            <a href="jadwal.html" class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">Jadwal</a>
+            <a href="pengeluaran.html" class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">Pengeluaran</a>
+            <a href="laporan.html" class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">Laporan</a>
+
+            <div class="relative group">
+                <button class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition flex items-center space-x-1.5">
+                    <span>Buat Dokumen</span><i class="fa-solid fa-chevron-down text-[10px]"></i>
+                </button>
+                <div class="dropdown-menu p-1.5 space-y-1 text-xs">
+                    <a href="sph.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Surat Penawaran Harga</a>
+                    <a href="invoice.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Invoice</a>
+                    <a href="surat-jalan.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Surat Jalan</a>
+                    <a href="po.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Purchase Order</a>
+                </div>
+            </div>
+
+            <div class="relative group">
+                <button class="px-3.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition flex items-center space-x-1.5">
+                    <span>Riwayat</span><i class="fa-solid fa-chevron-down text-[10px]"></i>
+                </button>
+                <div class="dropdown-menu p-1.5 space-y-1 text-xs">
+                    <a href="riwayat-sph.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Riwayat SPH</a>
+                    <a href="riwayat-invoice.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Riwayat Invoice</a>
+                    <a href="riwayat-surat-jalan.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Riwayat Surat Jalan</a>
+                    <a href="riwayat-po.html" class="block px-3 py-2 rounded-md hover:bg-slate-100 text-slate-600">Riwayat PO</a>
+                </div>
+            </div>
+        </nav>
+
+        <a href="logout.html" class="px-3 py-1.5 rounded-md border border-slate-200 text-xs text-slate-600 hover:text-red-700 hover:bg-red-50 flex items-center space-x-2">
+            <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
+        </a>
+        <nav class="mobile-nav lg:hidden w-full overflow-x-auto flex items-center gap-1 border-t border-slate-100 pt-2 text-xs font-medium whitespace-nowrap">
+            <a href="dashboard.html" class="px-3 py-2 rounded-md text-slate-600">Dashboard</a>
+            <a href="inventory.html" class="px-3 py-2 rounded-md text-slate-600">Inventory</a>
+            <a href="analisis-persediaan.html" class="px-3 py-2 rounded-md bg-red-50 text-red-700 font-semibold">Analisis Persediaan</a>
+            <a href="jadwal.html" class="px-3 py-2 rounded-md text-slate-600">Jadwal</a>
+            <a href="pengeluaran.html" class="px-3 py-2 rounded-md text-slate-600">Pengeluaran</a>
+            <a href="laporan.html" class="px-3 py-2 rounded-md text-slate-600">Laporan</a>
+            <a href="sph.html" class="px-3 py-2 rounded-md text-slate-600">Buat SPH</a>
+            <a href="invoice.html" class="px-3 py-2 rounded-md text-slate-600">Buat Invoice</a>
+            <a href="surat-jalan.html" class="px-3 py-2 rounded-md text-slate-600">Surat Jalan</a>
+            <a href="po.html" class="px-3 py-2 rounded-md text-slate-600">Buat PO</a>
+            <a href="riwayat-sph.html" class="px-3 py-2 rounded-md text-slate-600">Riwayat SPH</a>
+            <a href="riwayat-invoice.html" class="px-3 py-2 rounded-md text-slate-600">Riwayat Invoice</a>
+            <a href="riwayat-surat-jalan.html" class="px-3 py-2 rounded-md text-slate-600">Riwayat Surat Jalan</a>
+            <a href="riwayat-po.html" class="px-3 py-2 rounded-md text-slate-600">Riwayat PO</a>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 space-y-5">
+
+        <!-- HERO HEADER + FILTER -->
+        <section class="hero-banner p-5 md:p-6 rounded-xl space-y-4 shadow-sm">
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+                <div>
+                    <div class="flex items-center gap-2.5 flex-wrap mb-1">
+                        <p class="text-xs font-semibold uppercase tracking-wide text-red-700">Analisis Persediaan (EOQ &amp; ROP)</p>
+                        <span id="dbStatusBadge"></span>
+                    </div>
+                    <h2 class="text-xl font-bold text-slate-900 tracking-tight">Pengendalian Stok Material Listrik</h2>
+                    <p class="text-xs text-slate-500 mt-1">Mengolah data penjualan valid, pergerakan stok masuk/keluar, dan lead time pemasok dari SQLite.</p>
+                </div>
+
+                <div class="no-print flex flex-wrap items-center gap-2">
+                    <div class="flex items-center space-x-2 bg-white px-3 py-1.5 rounded-xl border border-slate-200 shadow-sm">
+                        <label for="filterTahun" class="text-xs text-slate-600 font-semibold">Periode</label>
+                        <select id="filterTahun" onchange="muatAnalisis()" class="glass-input px-2 py-1 rounded-md text-xs font-bold text-slate-900 border-0 focus:ring-0">
+                            <option value="12m" selected>12 Bulan Terakhir</option>
+                            <option value="semua">Semua Bulan (Rata-rata/Thn)</option>
+                            <option value="2026">Tahun 2026</option>
+                            <option value="2025">Tahun 2025</option>
+                            <option value="2024">Tahun 2024</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center space-x-2 bg-white px-3 py-1.5 rounded-xl border border-slate-200 shadow-sm">
+                        <label for="filterHariKerja" class="text-xs text-slate-600 font-semibold">Hari/Thn</label>
+                        <select id="filterHariKerja" onchange="muatAnalisis()" class="glass-input px-2 py-1 rounded-md text-xs font-bold text-slate-900 border-0 focus:ring-0">
+                            <option value="365" selected>365 hari</option>
+                            <option value="300">300 hari kerja</option>
+                        </select>
+                    </div>
+                    <button onclick="sinkronManual()" class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 px-3.5 py-2 rounded-xl text-xs font-semibold transition shadow-sm">
+                        <i class="fa-solid fa-rotate mr-1.5 text-red-600"></i>Sinkronkan Browser &rarr; SQLite
+                    </button>
+                </div>
+            </div>
+
+            <!-- SUBMENU TABS -->
+            <div class="no-print flex flex-wrap gap-2 border-t border-slate-100 pt-4 text-xs font-semibold">
+                <button onclick="pilihTab('dashboard')" id="tab-btn-dashboard" class="tab-btn px-3.5 py-2 rounded-lg transition">
+                    <i class="fa-solid fa-gauge-high mr-1.5"></i>1. Dashboard Persediaan
+                </button>
+                <button onclick="pilihTab('permintaan')" id="tab-btn-permintaan" class="tab-btn px-3.5 py-2 rounded-lg transition">
+                    <i class="fa-solid fa-chart-column mr-1.5"></i>2. Riwayat Permintaan
+                </button>
+                <button onclick="pilihTab('eoq')" id="tab-btn-eoq" class="tab-btn px-3.5 py-2 rounded-lg transition">
+                    <i class="fa-solid fa-calculator mr-1.5"></i>3. Perhitungan EOQ
+                </button>
+                <button onclick="pilihTab('rop')" id="tab-btn-rop" class="tab-btn px-3.5 py-2 rounded-lg transition">
+                    <i class="fa-solid fa-bell mr-1.5"></i>4. Monitoring ROP &amp; Stok
+                </button>
+                <button onclick="pilihTab('laporan')" id="tab-btn-laporan" class="tab-btn px-3.5 py-2 rounded-lg transition">
+                    <i class="fa-solid fa-file-excel mr-1.5"></i>5. Laporan Persediaan
+                </button>
+            </div>
+        </section>
+
+        <!-- BANNER JIKA API MATI -->
+        <div id="bannerApiOffline" class="hidden bg-amber-50 border border-amber-200 text-amber-900 rounded-xl p-4 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+                <p class="font-bold"><i class="fa-solid fa-triangle-exclamation mr-1.5"></i>Backend Flask + SQLite belum aktif di http://127.0.0.1:5000</p>
+                <p class="text-amber-800 mt-1">Untuk menggunakan database SQLite (`agungjaya.db`) secara penuh, jalankan perintah: <code class="bg-amber-100 px-1.5 py-0.5 rounded font-mono">python backend/app.py</code> lalu klik muat ulang.</p>
+            </div>
+            <button onclick="muatAnalisis()" class="px-3.5 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-lg font-semibold shrink-0">Coba Hubungkan Lagi</button>
+        </div>
+
+        <!-- KPI CARDS (SELALU TAMPIL) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="card-dark rounded-xl p-4 shadow-sm">
+                <p class="text-xs text-slate-500 font-medium">Total Material Terdaftar</p>
+                <h3 id="kpiTotalBarang" class="text-2xl font-bold text-slate-900 mt-1">-</h3>
+                <p id="kpiRutinSub" class="text-xs text-slate-500 mt-1">item rutin vs proyek</p>
+            </div>
+            <div class="card-dark rounded-xl p-4 shadow-sm">
+                <p class="text-xs text-slate-500 font-medium">Perlu Pesan Ulang (Stok &le; ROP)</p>
+                <h3 id="kpiBawahRop" class="text-2xl font-bold text-red-700 mt-1">-</h3>
+                <p id="kpiMendekatiRop" class="text-xs text-slate-500 mt-1">perlu segera di-PO</p>
+            </div>
+            <div class="card-dark rounded-xl p-4 shadow-sm">
+                <p class="text-xs text-slate-500 font-medium">Total Permintaan Tahunan (D)</p>
+                <h3 id="kpiTotalPermintaan" class="text-2xl font-bold text-emerald-700 mt-1">-</h3>
+                <p id="kpiPeriodeSub" class="text-xs text-slate-500 mt-1">akumulasi unit terjual</p>
+            </div>
+            <div class="card-dark rounded-xl p-4 shadow-sm">
+                <p class="text-xs text-slate-500 font-medium">Estimasi Nilai Stok Gudang</p>
+                <h3 id="kpiNilaiStok" class="text-xl font-bold text-slate-900 mt-1">-</h3>
+                <p class="text-xs text-slate-500 mt-1">berdasarkan harga modal</p>
+            </div>
+        </div>
+
+        <!-- TAB 1: DASHBOARD PERSEDIAAN -->
+        <section id="panel-dashboard" class="tab-panel space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <div class="lg:col-span-2 card-dark rounded-xl p-5 shadow-sm space-y-3">
+                    <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                        <h3 id="judulGrafikPermintaan" class="text-sm font-bold text-slate-900"><i class="fa-solid fa-chart-line text-red-700 mr-2"></i>Tren Permintaan Barang Bulanan (Unit Keluar dari Invoice)</h3>
+                        <span id="subGrafikPermintaan" class="text-xs text-slate-500"></span>
+                    </div>
+                    <div class="relative h-[280px] w-full"><canvas id="chartPermintaanBulanan"></canvas></div>
+                </div>
+                <div class="card-dark rounded-xl p-5 shadow-sm space-y-3">
+                    <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                        <h3 class="text-sm font-bold text-slate-900"><i class="fa-solid fa-triangle-exclamation text-red-700 mr-2"></i>Peringatan Stok &le; ROP</h3>
+                        <button onclick="pilihTab('rop')" class="text-xs text-red-700 font-semibold hover:underline">Detail &rarr;</button>
+                    </div>
+                    <div id="listPeringatanRop" class="space-y-2 text-xs max-h-[280px] overflow-y-auto"></div>
+                </div>
+            </div>
+
+            <div class="card-dark rounded-xl p-5 shadow-sm">
+                <h3 class="text-sm font-bold text-slate-900 mb-3">Ringkasan Rumus EOQ &amp; ROP yang Digunakan</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-600">
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-1.5">
+                        <p class="font-bold text-slate-900">1. Economic Order Quantity (EOQ)</p>
+                        <p class="font-mono text-slate-800 bg-white border border-slate-200 rounded px-2.5 py-1.5 inline-block">EOQ = &radic;((2 &times; D &times; S) / H)</p>
+                        <p><strong>D</strong> = permintaan tahunan, <strong>S</strong> = biaya pemesanan per order, <strong>H</strong> = biaya simpan per unit/tahun.</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-1.5">
+                        <p class="font-bold text-slate-900">2. Reorder Point (ROP)</p>
+                        <p class="font-mono text-slate-800 bg-white border border-slate-200 rounded px-2.5 py-1.5 inline-block">ROP = (d &times; L) + SS</p>
+                        <p><strong>d</strong> = permintaan harian (D / hari kerja), <strong>L</strong> = lead time pemasok (hari), <strong>SS</strong> = safety stock.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: RIWAYAT PERMINTAAN -->
+        <section id="panel-permintaan" class="tab-panel hidden space-y-5">
+            <div class="card-dark rounded-xl p-5 shadow-sm space-y-3">
+                <h3 class="text-sm font-bold text-slate-900"><i class="fa-solid fa-ranking-star text-red-700 mr-2"></i>Top 10 Material Permintaan Tertinggi</h3>
+                <div class="relative h-[280px] w-full"><canvas id="chartTopBarang"></canvas></div>
+            </div>
+
+            <div class="card-dark rounded-xl overflow-hidden shadow-sm">
+                <div class="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900">Riwayat Permintaan Barang (Sumber: Detail Invoice)</h3>
+                        <p class="text-xs text-slate-500">Item invoice yang berhasil dicocokkan dengan master inventory.</p>
+                    </div>
+                    <input type="text" id="cariPermintaan" oninput="renderPermintaan()" placeholder="Cari nama barang / no invoice..." class="glass-input rounded-xl px-3.5 py-2 text-xs w-full sm:w-64">
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead>
+                            <tr class="border-b border-slate-200 text-slate-500 uppercase text-[10px] bg-slate-50 font-semibold tracking-wider">
+                                <th class="py-3 px-6">Tanggal</th>
+                                <th class="py-3 px-6">No. Invoice</th>
+                                <th class="py-3 px-6">Pelanggan</th>
+                                <th class="py-3 px-6">Nama Barang</th>
+                                <th class="py-3 px-6 text-center">Qty</th>
+                                <th class="py-3 px-6 text-right">Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelRiwayatPermintaan" class="divide-y divide-slate-100 text-slate-700"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: PERHITUNGAN EOQ -->
+        <section id="panel-eoq" class="tab-panel hidden space-y-5">
+            <div class="card-dark rounded-xl overflow-hidden shadow-sm">
+                <div class="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900">Tabel Perhitungan EOQ per Material</h3>
+                        <p class="text-xs text-slate-500">Klik tombol <strong>Ubah Parameter</strong> untuk menyesuaikan S (Biaya Pesan), H (Biaya Simpan), L (Lead Time), SS, atau menandai item Non-Rutin/Proyek.</p>
+                    </div>
+                    <label class="flex items-center gap-2 text-xs font-medium text-slate-700">
+                        <input type="checkbox" id="filterHanyaRutin" onchange="renderEOQ()" checked class="rounded border-slate-300 text-red-600 focus:ring-red-500">
+                        <span>Hanya barang rutin (layak EOQ)</span>
+                    </label>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead>
+                            <tr class="border-b border-slate-200 text-slate-500 uppercase text-[10px] bg-slate-50 font-semibold tracking-wider">
+                                <th class="py-3 px-4">Barang</th>
+                                <th class="py-3 px-4 text-right">D (Unit/Thn)</th>
+                                <th class="py-3 px-4 text-right">S (Biaya Pesan)</th>
+                                <th class="py-3 px-4 text-right">H (Biaya Simpan)</th>
+                                <th class="py-3 px-4 text-center">EOQ Optimal</th>
+                                <th class="py-3 px-4 text-center">Frek. Order/Thn</th>
+                                <th class="py-3 px-4 text-right">Total Biaya EOQ</th>
+                                <th class="py-3 px-4 text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelEOQ" class="divide-y divide-slate-100 text-slate-700"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- KALKULATOR SIMULASI EOQ & ROP -->
+            <div class="card-dark rounded-xl p-5 shadow-sm space-y-4">
+                <h3 class="text-sm font-bold text-slate-900"><i class="fa-solid fa-flask text-red-700 mr-2"></i>Kalkulator Uji &amp; Verifikasi Manual EOQ / ROP</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+                    <div><label class="block text-slate-500 mb-1">Permintaan (D)</label><input type="number" id="simD" value="240" oninput="hitungSimulasi()" class="glass-input w-full rounded-lg px-3 py-2"></div>
+                    <div><label class="block text-slate-500 mb-1">Biaya Pesan (S)</label><input type="number" id="simS" value="75000" oninput="hitungSimulasi()" class="glass-input w-full rounded-lg px-3 py-2"></div>
+                    <div><label class="block text-slate-500 mb-1">Biaya Simpan (H)</label><input type="number" id="simH" value="15000" oninput="hitungSimulasi()" class="glass-input w-full rounded-lg px-3 py-2"></div>
+                    <div><label class="block text-slate-500 mb-1">Lead Time (L hr)</label><input type="number" id="simL" value="4" oninput="hitungSimulasi()" class="glass-input w-full rounded-lg px-3 py-2"></div>
+                    <div><label class="block text-slate-500 mb-1">Safety Stock (SS)</label><input type="number" id="simSS" value="8" oninput="hitungSimulasi()" class="glass-input w-full rounded-lg px-3 py-2"></div>
+                    <div><label class="block text-slate-500 mb-1">Hari / Tahun</label><input type="number" id="simHari" value="365" oninput="hitungSimulasi()" class="glass-input w-full rounded-lg px-3 py-2"></div>
+                </div>
+                <div id="hasilSimulasi" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs bg-slate-50 border border-slate-200 rounded-xl p-4"></div>
+            </div>
+        </section>
+
+        <!-- TAB 4: MONITORING ROP & PERGERAKAN STOK -->
+        <section id="panel-rop" class="tab-panel hidden space-y-5">
+            <div class="card-dark rounded-xl overflow-hidden shadow-sm">
+                <div class="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900">Monitoring Reorder Point (ROP) &amp; Status Stok</h3>
+                        <p class="text-xs text-slate-500">Barang dengan stok &le; ROP direkomendasikan segera dibuatkan Purchase Order sebesar EOQ.</p>
+                    </div>
+                    <button onclick="bukaModalStok()" class="bg-red-600 hover:bg-red-700 text-white px-3.5 py-2 rounded-xl text-xs font-semibold transition shadow-sm">
+                        <i class="fa-solid fa-plus-minus mr-1.5"></i>Catat Stok Masuk/Keluar
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead>
+                            <tr class="border-b border-slate-200 text-slate-500 uppercase text-[10px] bg-slate-50 font-semibold tracking-wider">
+                                <th class="py-3 px-4">Barang</th>
+                                <th class="py-3 px-4 text-center">Stok Aktual</th>
+                                <th class="py-3 px-4 text-right">d (Unit/Hari)</th>
+                                <th class="py-3 px-4 text-center">L (Hari)</th>
+                                <th class="py-3 px-4 text-center">SS</th>
+                                <th class="py-3 px-4 text-center">Titik ROP</th>
+                                <th class="py-3 px-4 text-center">Saran Order (EOQ)</th>
+                                <th class="py-3 px-4 text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelROP" class="divide-y divide-slate-100 text-slate-700"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- RIWAYAT STOCK MOVEMENTS -->
+            <div class="card-dark rounded-xl overflow-hidden shadow-sm">
+                <div class="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900">Riwayat Pergerakan Stok (<code>stock_movements</code>)</h3>
+                        <p class="text-xs text-slate-500">Stok masuk dari penerimaan PO &amp; stok keluar tercatat saat pengiriman Surat Jalan.</p>
+                    </div>
+                    <select id="filterJenisGerak" onchange="renderMovements()" class="glass-input rounded-xl px-3 py-1.5 text-xs">
+                        <option value="semua">Semua Jenis</option>
+                        <option value="masuk">Stok Masuk (+)</option>
+                        <option value="keluar">Stok Keluar (-)</option>
+                        <option value="penyesuaian">Penyesuaian</option>
+                    </select>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead>
+                            <tr class="border-b border-slate-200 text-slate-500 uppercase text-[10px] bg-slate-50 font-semibold tracking-wider">
+                                <th class="py-3 px-5">Tanggal</th>
+                                <th class="py-3 px-5">Barang</th>
+                                <th class="py-3 px-5 text-center">Jenis</th>
+                                <th class="py-3 px-5 text-center">Perubahan</th>
+                                <th class="py-3 px-5 text-center">Saldo (Sebelum &rarr; Sesudah)</th>
+                                <th class="py-3 px-5">Referensi</th>
+                                <th class="py-3 px-5">Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelMovements" class="divide-y divide-slate-100 text-slate-700"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: LAPORAN PERSEDIAAN -->
+        <section id="panel-laporan" class="tab-panel hidden space-y-5">
+            <div class="card-dark rounded-xl overflow-hidden shadow-sm">
+                <div class="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900">Laporan Lengkap Analisis Persediaan (EOQ &amp; ROP)</h3>
+                        <p class="text-xs text-slate-500">Siap cetak atau diekspor ke CSV untuk lampiran laporan Tugas Akhir / Skripsi.</p>
+                    </div>
+                    <div class="no-print flex items-center gap-2">
+                        <button onclick="eksporCSV()" class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 px-3.5 py-2 rounded-xl text-xs font-semibold shadow-sm">
+                            <i class="fa-solid fa-file-csv mr-1.5 text-emerald-600"></i>Export CSV
+                        </button>
+                        <button onclick="window.print()" class="bg-red-600 hover:bg-red-700 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow-sm">
+                            <i class="fa-solid fa-print mr-1.5"></i>Cetak Laporan
+                        </button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead>
+                            <tr class="border-b border-slate-200 text-slate-500 uppercase text-[10px] bg-slate-50 font-semibold tracking-wider">
+                                <th class="py-3 px-4">Kode</th>
+                                <th class="py-3 px-4">Nama Barang</th>
+                                <th class="py-3 px-4 text-center">Stok</th>
+                                <th class="py-3 px-4 text-right">D</th>
+                                <th class="py-3 px-4 text-right">S</th>
+                                <th class="py-3 px-4 text-right">H</th>
+                                <th class="py-3 px-4 text-center">EOQ</th>
+                                <th class="py-3 px-4 text-center">L (hr)</th>
+                                <th class="py-3 px-4 text-center">SS</th>
+                                <th class="py-3 px-4 text-center">ROP</th>
+                                <th class="py-3 px-4 text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelLaporan" class="divide-y divide-slate-100 text-slate-700"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL EDIT PARAMETER EOQ & ROP -->
+    <div id="modalParam" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-md p-6 shadow-xl space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 id="modalParamJudul" class="text-base font-bold text-slate-900">Ubah Parameter EOQ &amp; ROP</h3>
+                <button onclick="tutupModalParam()" class="text-slate-400 hover:text-slate-600 p-1"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block text-slate-600 mb-1 font-medium">Pemasok Utama</label>
+                    <select id="pSupplier" class="glass-input w-full rounded-xl px-3 py-2"></select>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div><label class="block text-slate-600 mb-1 font-medium">Biaya Pesan S (Rp)</label><input type="number" id="pS" class="glass-input w-full rounded-xl px-3 py-2"></div>
+                    <div><label class="block text-slate-600 mb-1 font-medium">Biaya Simpan H (Rp/unit/thn)</label><input type="number" id="pH" class="glass-input w-full rounded-xl px-3 py-2"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div><label class="block text-slate-600 mb-1 font-medium">Lead Time L (Hari)</label><input type="number" id="pL" min="1" class="glass-input w-full rounded-xl px-3 py-2"></div>
+                    <div><label class="block text-slate-600 mb-1 font-medium">Safety Stock (SS)</label><input type="number" id="pSS" min="0" class="glass-input w-full rounded-xl px-3 py-2"></div>
+                </div>
+                <label class="flex items-center gap-2 pt-1">
+                    <input type="checkbox" id="pRutin" class="rounded border-slate-300 text-red-600">
+                    <span class="text-slate-700 font-medium">Barang rutin (diikutkan dalam perhitungan EOQ)</span>
+                </label>
+            </div>
+            <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                <button onclick="tutupModalParam()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-medium">Batal</button>
+                <button onclick="simpanParameter()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold">Simpan Parameter</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CATAT PERGERAKAN STOK MANUAL -->
+    <div id="modalStok" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-md p-6 shadow-xl space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 class="text-base font-bold text-slate-900">Catat Pergerakan Stok Manual</h3>
+                <button onclick="tutupModalStok()" class="text-slate-400 hover:text-slate-600 p-1"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block text-slate-600 mb-1 font-medium">Material / Barang</label>
+                    <select id="mBarang" class="glass-input w-full rounded-xl px-3 py-2"></select>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-slate-600 mb-1 font-medium">Jenis</label>
+                        <select id="mJenis" class="glass-input w-full rounded-xl px-3 py-2">
+                            <option value="masuk">Stok Masuk (+)</option>
+                            <option value="keluar">Stok Keluar (-)</option>
+                        </select>
+                    </div>
+                    <div><label class="block text-slate-600 mb-1 font-medium">Jumlah</label><input type="number" id="mQty" min="1" value="1" class="glass-input w-full rounded-xl px-3 py-2"></div>
+                </div>
+                <div><label class="block text-slate-600 mb-1 font-medium">Tanggal</label><input type="date" id="mTanggal" class="glass-input w-full rounded-xl px-3 py-2"></div>
+                <div><label class="block text-slate-600 mb-1 font-medium">Keterangan</label><input type="text" id="mKet" placeholder="Contoh: Stok opname / retur proyek" class="glass-input w-full rounded-xl px-3 py-2"></div>
+            </div>
+            <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                <button onclick="tutupModalStok()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-medium">Batal</button>
+                <button onclick="simpanStokManual()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold">Simpan Pergerakan</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const rp = n => 'Rp ' + (Number(n) || 0).toLocaleString('id-ID');
+        const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const NAMA_BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+        let dataAnalisis = null;
+        let daftarSupplier = [];
+        let editInvId = null;
+        let chartBulanan = null;
+        let chartTop = null;
+
+        function showToast(pesan, tipe = 'success', durasi = 1600) {
+            let c = document.getElementById('toastContainer');
+            if (!c) {
+                c = document.createElement('div');
+                c.id = 'toastContainer';
+                c.className = 'fixed top-6 right-6 z-[9999] flex flex-col gap-2 pointer-events-none';
+                document.body.appendChild(c);
+            }
+            const t = document.createElement('div');
+            const bg = tipe === 'success' ? 'bg-emerald-600' : (tipe === 'error' ? 'bg-red-600' : 'bg-amber-500');
+            t.className = `px-4 py-3 rounded-xl shadow-xl ${bg} text-white text-xs font-semibold`;
+            t.textContent = pesan;
+            c.appendChild(t);
+            setTimeout(() => t.remove(), durasi);
+        }
+
+        function pilihTab(tab) {
+            const valid = ['dashboard', 'permintaan', 'eoq', 'rop', 'laporan'];
+            const aktif = valid.includes(tab) ? tab : 'dashboard';
+            document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+            document.getElementById('panel-' + aktif).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = 'tab-btn px-3.5 py-2 rounded-lg transition bg-slate-100 text-slate-600 hover:bg-slate-200';
+            });
+            document.getElementById('tab-btn-' + aktif).className = 'tab-btn px-3.5 py-2 rounded-lg transition bg-red-600 text-white shadow-sm';
+
+            if (history.replaceState) {
+                const url = new URL(window.location.href);
+                url.searchParams.set('tab', aktif);
+                history.replaceState(null, '', url.toString());
+            }
+        }
+
+        function badgeStatus(st) {
+            if (st === 'Perlu Pesan Ulang') return '<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-red-50 text-red-700 border border-red-200">Perlu Pesan Ulang</span>';
+            if (st === 'Mendekati ROP') return '<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">Mendekati ROP</span>';
+            if (st === 'Non-Rutin (Proyek)') return '<span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">Non-Rutin (Proyek)</span>';
+            return '<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Aman</span>';
+        }
+
+        async function sinkronManual() {
+            try {
+                const res = await AJLApi.ensureMigrated(true);
+                if (!res.online) {
+                    showToast('Server Flask tidak terhubung.', 'error');
+                    return;
+                }
+                const r = res.ringkasan || {};
+                showToast(`Sinkron selesai! +${r.invoice_ditambah || 0} Invoice, +${r.po_ditambah || 0} PO, +${r.sj_ditambah || 0} SJ`, 'success', 2400);
+                await muatAnalisis();
+            } catch (e) {
+                showToast('Gagal sinkronisasi: ' + e.message, 'error');
+            }
+        }
+
+        function sinkronFilterTahun() {
+            if (!dataAnalisis) return;
+            const sel = document.getElementById('filterTahun');
+            const tersedia = (dataAnalisis.tahun_tersedia && dataAnalisis.tahun_tersedia.length)
+                ? dataAnalisis.tahun_tersedia
+                : ['2026', '2025', '2024'];
+            sel.innerHTML = '<option value="12m">12 Bulan Terakhir</option>' +
+                '<option value="semua">Semua Bulan (Rata-rata/Thn)</option>' +
+                tersedia.map(t => `<option value="${esc(t)}">Tahun ${esc(t)}</option>`).join('');
+            sel.value = dataAnalisis.tahun || '12m';
+        }
+
+        async function muatAnalisis() {
+            const tahun = document.getElementById('filterTahun').value;
+            const hari = document.getElementById('filterHariKerja').value;
+            try {
+                const mig = await AJLApi.ensureMigrated();
+                AJLApi.updateStatusBadge('dbStatusBadge', mig.online);
+                document.getElementById('bannerApiOffline').classList.toggle('hidden', mig.online);
+                if (!mig.online) return;
+
+                const [analisisRes, supRes] = await Promise.all([
+                    AJLApi.getAnalisisPersediaan(tahun, hari),
+                    AJLApi.getSuppliers()
+                ]);
+                dataAnalisis = analisisRes;
+                daftarSupplier = supRes.items || [];
+                sinkronFilterTahun();
+                renderSemua();
+            } catch (e) {
+                AJLApi.updateStatusBadge('dbStatusBadge', false);
+                document.getElementById('bannerApiOffline').classList.remove('hidden');
+            }
+        }
+
+        function renderSemua() {
+            if (!dataAnalisis) return;
+            const ring = dataAnalisis.ringkasan;
+            document.getElementById('kpiTotalBarang').innerText = ring.total_barang;
+            document.getElementById('kpiRutinSub').innerText = `${ring.barang_rutin} rutin · ${ring.total_barang - ring.barang_rutin} non-rutin`;
+            document.getElementById('kpiBawahRop').innerText = ring.bawah_rop;
+            document.getElementById('kpiMendekatiRop').innerText = `${ring.mendekati_rop} barang mendekati ROP`;
+            document.getElementById('kpiTotalPermintaan').innerText = ring.total_permintaan_tahunan.toLocaleString('id-ID') + ' unit';
+            const labelPeriode = dataAnalisis.periode_label || (dataAnalisis.tahun === 'semua' ? 'rata-rata tahunan' : dataAnalisis.tahun);
+            document.getElementById('kpiPeriodeSub').innerText = dataAnalisis.tahun === 'semua'
+                ? `rata-rata/thn (${labelPeriode})`
+                : `periode: ${labelPeriode}`;
+            document.getElementById('subGrafikPermintaan').innerText = labelPeriode;
+            document.getElementById('kpiNilaiStok').innerText = rp(ring.total_nilai_persediaan);
+
+            renderDashboard();
+            renderPermintaan();
+            renderEOQ();
+            renderROP();
+            renderMovements();
+            renderLaporan();
+        }
+
+        function renderDashboard() {
+            const kritis = dataAnalisis.items.filter(i => i.status_rop === 'Perlu Pesan Ulang' || i.status_rop === 'Mendekati ROP');
+            const box = document.getElementById('listPeringatanRop');
+            box.innerHTML = kritis.length ? kritis.map(i => `
+                <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
+                    <div>
+                        <p class="font-semibold text-slate-900">${esc(i.nama_barang)}</p>
+                        <p class="text-[11px] text-slate-500">Stok: <strong>${i.stok}</strong> ${esc(i.satuan)} · ROP: ${i.rop_bulat} · Saran EOQ: ${i.eoq_bulat}</p>
+                    </div>
+                    ${badgeStatus(i.status_rop)}
+                </div>
+            `).join('') : '<p class="text-slate-500 py-6 text-center">Semua barang rutin berada di atas titik ROP.</p>';
+
+            const ctx = document.getElementById('chartPermintaanBulanan').getContext('2d');
+            if (chartBulanan) chartBulanan.destroy();
+            const labelsBulan = (dataAnalisis.permintaan_bulanan_labels && dataAnalisis.permintaan_bulanan_labels.length)
+                ? dataAnalisis.permintaan_bulanan_labels
+                : NAMA_BULAN;
+            chartBulanan = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labelsBulan,
+                    datasets: [{
+                        label: 'Unit Terjual (Invoice)',
+                        data: dataAnalisis.permintaan_bulanan,
+                        borderColor: '#dc2626',
+                        backgroundColor: 'rgba(220, 38, 38, 0.08)',
+                        borderWidth: 2.5,
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { ticks: { maxRotation: 45 } },
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+        }
+
+        function renderPermintaan() {
+            const top10 = dataAnalisis.items.slice().sort((a, b) => b.permintaan_tahunan_D - a.permintaan_tahunan_D).slice(0, 10);
+            const ctx = document.getElementById('chartTopBarang').getContext('2d');
+            if (chartTop) chartTop.destroy();
+            chartTop = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: top10.map(i => i.nama_barang.length > 26 ? i.nama_barang.slice(0, 26) + '...' : i.nama_barang),
+                    datasets: [{
+                        label: 'Permintaan (D)',
+                        data: top10.map(i => i.permintaan_tahunan_D),
+                        backgroundColor: '#dc2626',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+
+            const kw = document.getElementById('cariPermintaan').value.toLowerCase();
+            const rows = (dataAnalisis.riwayat_permintaan || []).filter(r =>
+                String(r.nama_barang).toLowerCase().includes(kw) || String(r.no_invoice).toLowerCase().includes(kw) || String(r.klien).toLowerCase().includes(kw)
+            );
+            const tb = document.getElementById('tabelRiwayatPermintaan');
+            tb.innerHTML = rows.length ? rows.map(r => `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-3 px-6 text-slate-600">${esc(r.tanggal)}</td>
+                    <td class="py-3 px-6 font-mono font-bold text-slate-900">${esc(r.no_invoice)}</td>
+                    <td class="py-3 px-6">${esc(r.klien)}</td>
+                    <td class="py-3 px-6 font-medium text-slate-900">${esc(r.nama_barang)}</td>
+                    <td class="py-3 px-6 text-center font-semibold">${r.qty} ${esc(r.satuan)}</td>
+                    <td class="py-3 px-6 text-right font-mono">${rp(r.qty * r.harga)}</td>
+                </tr>
+            `).join('') : '<tr><td colspan="6" class="py-8 text-center text-slate-400">Belum ada riwayat permintaan yang cocok.</td></tr>';
+        }
+
+        function renderEOQ() {
+            const hanyaRutin = document.getElementById('filterHanyaRutin').checked;
+            const list = dataAnalisis.items.filter(i => !hanyaRutin || i.is_rutin === 1);
+            const tb = document.getElementById('tabelEOQ');
+            tb.innerHTML = list.map(i => `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-3 px-4">
+                        <div class="font-semibold text-slate-900">${esc(i.nama_barang)}</div>
+                        <div class="text-[10px] text-slate-500">${esc(i.supplier_nama)} · ${i.is_rutin ? 'Rutin' : 'Non-Rutin'}</div>
+                    </td>
+                    <td class="py-3 px-4 text-right font-mono">${i.permintaan_tahunan_D.toLocaleString('id-ID')} ${esc(i.satuan)}</td>
+                    <td class="py-3 px-4 text-right font-mono">${rp(i.biaya_pesan_S)}</td>
+                    <td class="py-3 px-4 text-right font-mono">${rp(i.biaya_simpan_H)}</td>
+                    <td class="py-3 px-4 text-center font-bold text-red-700">${i.eoq_bulat ? `${i.eoq_bulat} ${esc(i.satuan)}` : '-'}</td>
+                    <td class="py-3 px-4 text-center">${i.frekuensi_order ? `${i.frekuensi_order}x / thn` : '-'}</td>
+                    <td class="py-3 px-4 text-right font-mono">${i.total_biaya_eoq ? rp(i.total_biaya_eoq) : '-'}</td>
+                    <td class="py-3 px-4 text-center">
+                        <button onclick="bukaModalParam(${i.id})" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-semibold">Ubah Parameter</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderROP() {
+            const tb = document.getElementById('tabelROP');
+            tb.innerHTML = dataAnalisis.items.map(i => `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-3 px-4 font-semibold text-slate-900">${esc(i.nama_barang)}</td>
+                    <td class="py-3 px-4 text-center font-bold font-mono">${i.stok} ${esc(i.satuan)}</td>
+                    <td class="py-3 px-4 text-right font-mono">${i.permintaan_harian_d.toFixed(2)}</td>
+                    <td class="py-3 px-4 text-center">${i.lead_time_L}</td>
+                    <td class="py-3 px-4 text-center">${i.safety_stock_SS}</td>
+                    <td class="py-3 px-4 text-center font-bold text-slate-900">${i.rop_bulat} ${esc(i.satuan)}</td>
+                    <td class="py-3 px-4 text-center font-mono text-red-700 font-semibold">${i.eoq_bulat ? `${i.eoq_bulat} ${esc(i.satuan)}` : '-'}</td>
+                    <td class="py-3 px-4 text-center">${badgeStatus(i.status_rop)}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderMovements() {
+            const jenis = document.getElementById('filterJenisGerak').value;
+            const list = (dataAnalisis.movements || []).filter(m => jenis === 'semua' || m.jenis === jenis);
+            const tb = document.getElementById('tabelMovements');
+            tb.innerHTML = list.length ? list.map(m => {
+                const plus = m.qty_change >= 0;
+                const badge = m.jenis === 'masuk'
+                    ? '<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold">Masuk</span>'
+                    : (m.jenis === 'keluar'
+                        ? '<span class="px-2 py-0.5 rounded-full bg-red-50 text-red-700 font-semibold">Keluar</span>'
+                        : '<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 font-semibold">Penyesuaian</span>');
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-3 px-5 text-slate-600">${esc(m.tanggal)}</td>
+                        <td class="py-3 px-5 font-semibold text-slate-900">${esc(m.nama_barang)}</td>
+                        <td class="py-3 px-5 text-center">${badge}</td>
+                        <td class="py-3 px-5 text-center font-mono font-bold ${plus ? 'text-emerald-700' : 'text-red-700'}">${plus ? '+' : ''}${m.qty_change}</td>
+                        <td class="py-3 px-5 text-center font-mono text-slate-600">${m.stok_sebelum} &rarr; <strong>${m.stok_sesudah}</strong></td>
+                        <td class="py-3 px-5 font-mono text-slate-600">${esc(m.referensi_tipe)} ${esc(m.referensi_no)}</td>
+                        <td class="py-3 px-5 text-slate-600">${esc(m.keterangan)}</td>
+                    </tr>
+                `;
+            }).join('') : '<tr><td colspan="7" class="py-8 text-center text-slate-400">Belum ada riwayat pergerakan stok.</td></tr>';
+        }
+
+        function renderLaporan() {
+            const tb = document.getElementById('tabelLaporan');
+            tb.innerHTML = dataAnalisis.items.map(i => `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 px-4 font-mono text-slate-500">${esc(i.kode_barang)}</td>
+                    <td class="py-2.5 px-4 font-semibold text-slate-900">${esc(i.nama_barang)}</td>
+                    <td class="py-2.5 px-4 text-center font-mono">${i.stok}</td>
+                    <td class="py-2.5 px-4 text-right font-mono">${i.permintaan_tahunan_D}</td>
+                    <td class="py-2.5 px-4 text-right font-mono">${rp(i.biaya_pesan_S)}</td>
+                    <td class="py-2.5 px-4 text-right font-mono">${rp(i.biaya_simpan_H)}</td>
+                    <td class="py-2.5 px-4 text-center font-bold text-red-700">${i.eoq_bulat || '-'}</td>
+                    <td class="py-2.5 px-4 text-center">${i.lead_time_L}</td>
+                    <td class="py-2.5 px-4 text-center">${i.safety_stock_SS}</td>
+                    <td class="py-2.5 px-4 text-center font-bold">${i.rop_bulat}</td>
+                    <td class="py-2.5 px-4 text-center">${badgeStatus(i.status_rop)}</td>
+                </tr>
+            `).join('');
+        }
+
+        function hitungSimulasi() {
+            const D = Math.max(0, Number(document.getElementById('simD').value) || 0);
+            const S = Math.max(0, Number(document.getElementById('simS').value) || 0);
+            const H = Math.max(1, Number(document.getElementById('simH').value) || 1);
+            const L = Math.max(0, Number(document.getElementById('simL').value) || 0);
+            const SS = Math.max(0, Number(document.getElementById('simSS').value) || 0);
+            const hari = Math.max(1, Number(document.getElementById('simHari').value) || 365);
+
+            const eoq = Math.sqrt((2 * D * S) / H);
+            const d = D / hari;
+            const rop = (d * L) + SS;
+            const frek = eoq > 0 ? (D / eoq) : 0;
+
+            document.getElementById('hasilSimulasi').innerHTML = `
+                <div><p class="text-slate-500">EOQ (Jumlah Pesan Optimal)</p><p class="text-lg font-bold text-red-700 mt-0.5">${eoq.toFixed(2)} unit (&asymp; ${Math.ceil(eoq)})</p></div>
+                <div><p class="text-slate-500">Permintaan Harian (d)</p><p class="text-lg font-bold text-slate-900 mt-0.5">${d.toFixed(3)} unit/hr</p></div>
+                <div><p class="text-slate-500">Titik ROP</p><p class="text-lg font-bold text-slate-900 mt-0.5">${rop.toFixed(2)} unit (&asymp; ${Math.ceil(rop)})</p></div>
+                <div><p class="text-slate-500">Frekuensi Pemesanan</p><p class="text-lg font-bold text-emerald-700 mt-0.5">${frek.toFixed(2)}x / tahun</p></div>
+            `;
+        }
+
+        function bukaModalParam(id) {
+            const item = dataAnalisis.items.find(x => x.id === id);
+            if (!item) return;
+            editInvId = id;
+            document.getElementById('modalParamJudul').innerText = item.nama_barang;
+            document.getElementById('pSupplier').innerHTML = '<option value="">-- Pilih Pemasok --</option>' +
+                daftarSupplier.map(s => `<option value="${s.id}" ${s.id === item.supplier_id ? 'selected' : ''}>${esc(s.nama)} (LT: ${s.lead_time_hari} hr)</option>`).join('');
+            document.getElementById('pS').value = item.biaya_pesan_S;
+            document.getElementById('pH').value = item.biaya_simpan_H;
+            document.getElementById('pL').value = item.lead_time_L;
+            document.getElementById('pSS').value = item.safety_stock_SS;
+            document.getElementById('pRutin').checked = item.is_rutin === 1;
+            document.getElementById('modalParam').classList.remove('hidden');
+        }
+        function tutupModalParam() { document.getElementById('modalParam').classList.add('hidden'); editInvId = null; }
+
+        async function simpanParameter() {
+            if (!editInvId) return;
+            try {
+                await AJLApi.updateInventoryCosts(editInvId, {
+                    supplier_id: document.getElementById('pSupplier').value || null,
+                    biaya_pesan: Number(document.getElementById('pS').value),
+                    biaya_simpan_per_unit: Number(document.getElementById('pH').value),
+                    lead_time_hari: Number(document.getElementById('pL').value),
+                    safety_stock: Number(document.getElementById('pSS').value),
+                    is_rutin: document.getElementById('pRutin').checked ? 1 : 0
+                });
+                tutupModalParam();
+                showToast('Parameter EOQ & ROP disimpan ke SQLite.');
+                await muatAnalisis();
+            } catch (e) {
+                showToast(e.message, 'error');
+            }
+        }
+
+        function bukaModalStok() {
+            if (!dataAnalisis) return;
+            document.getElementById('mBarang').innerHTML = dataAnalisis.items.map(i => `<option value="${i.id}">${esc(i.nama_barang)} (Stok: ${i.stok} ${esc(i.satuan)})</option>`).join('');
+            const d = new Date();
+            document.getElementById('mTanggal').value = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+            document.getElementById('modalStok').classList.remove('hidden');
+        }
+        function tutupModalStok() { document.getElementById('modalStok').classList.add('hidden'); }
+
+        async function simpanStokManual() {
+            try {
+                await AJLApi.createStockMovement({
+                    inventory_id: Number(document.getElementById('mBarang').value),
+                    jenis: document.getElementById('mJenis').value,
+                    qty: Number(document.getElementById('mQty').value),
+                    tanggal: document.getElementById('mTanggal').value,
+                    keterangan: document.getElementById('mKet').value
+                });
+                tutupModalStok();
+                showToast('Pergerakan stok berhasil dicatat ke SQLite.');
+                await muatAnalisis();
+            } catch (e) {
+                showToast(e.message, 'error');
+            }
+        }
+
+        function eksporCSV() {
+            if (!dataAnalisis) return;
+            const header = ['Kode', 'Nama Barang', 'Satuan', 'Stok', 'D (Thn)', 'S (Rp)', 'H (Rp)', 'EOQ', 'Lead Time (Hr)', 'Safety Stock', 'ROP', 'Status'];
+            const rows = dataAnalisis.items.map(i => [
+                i.kode_barang, `"${i.nama_barang.replace(/"/g, '""')}"`, i.satuan, i.stok,
+                i.permintaan_tahunan_D, i.biaya_pesan_S, i.biaya_simpan_H, i.eoq_bulat,
+                i.lead_time_L, i.safety_stock_SS, i.rop_bulat, i.status_rop
+            ]);
+            const csv = [header.join(','), ...rows.map(r => r.join(','))].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `laporan-analisis-persediaan-${dataAnalisis.tahun}.csv`;
+            a.click();
+        }
+
+        const tabParam = new URLSearchParams(window.location.search).get('tab');
+        pilihTab(tabParam || 'dashboard');
+        hitungSimulasi();
+        muatAnalisis();
+    </script>
+</body>
+</html>
