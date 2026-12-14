@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Agung Jaya Listrik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/ajl.css">
+    <script src="assets/ajl-core.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="supabase-config.js"></script>
+    <script src="seed-data.js"></script>
+    <script src="supabase-sync.js"></script>
+    <style>
+        .card-dark { background: #fff; border: 1px solid #e2e8f0; }
+        .hero-banner { background: #fff; border: 1px solid #e2e8f0; border-top: 3px solid #dc2626; }
+        .dropdown-menu { display: none; position: absolute; right: 0; top: 100%; margin-top: 0.5rem; width: 220px; border-radius: 0.75rem; box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.18); z-index: 50; background: #fff; border: 1px solid #e2e8f0; }
+        .group:hover .dropdown-menu { display: block; }
+        .glass-input { background: #fff; border: 1px solid #cbd5e1; color: #1e293b; }
+        @media (max-width: 767px) {
+            .mobile-nav { scrollbar-width: none; }
+            .mobile-nav::-webkit-scrollbar { display: none; }
+        }
+    </style>
+</head>
+<body class="ajl-app min-h-screen text-slate-800">
+
+    <main class="max-w-7xl mx-auto px-4 md:px-8 py-6 md:py-8 space-y-6">
+
+        <!-- JUDUL + FILTER -->
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-900">Dashboard</h2>
+                <p class="text-sm text-slate-500 mt-1">Ringkasan penawaran (SPH) dan penagihan invoice berdasarkan tanggal dokumen.</p>
+            </div>
+            <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-lg border border-slate-200">
+                <label for="filterTahun" class="text-xs text-slate-500 font-medium">Tahun</label>
+                <select id="filterTahun" onchange="loadDashboardData()" class="glass-input px-2 py-1 rounded-md text-sm font-semibold text-slate-900 border-0"></select>
+            </div>
+        </div>
+
+        <!-- KPI PENAWARAN -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="ajl-kpi">
+                <div class="lbl"><i class="fa-solid fa-file-signature bg-slate-100 text-slate-700"></i>SPH terbit</div>
+                <div id="statTotal" class="val">-</div>
+                <div id="subTotal" class="sub">-</div>
+            </div>
+            <div class="ajl-kpi">
+                <div class="lbl"><i class="fa-solid fa-handshake bg-emerald-50 text-emerald-700"></i>SPH deal</div>
+                <div id="statDeal" class="val">-</div>
+                <div id="subDeal" class="sub"></div>
+            </div>
+            <div class="ajl-kpi">
+                <div class="lbl"><i class="fa-solid fa-sack-dollar bg-red-50 text-red-700"></i>Nilai SPH deal</div>
+                <div id="statNilaiDeal" class="val">-</div>
+                <div id="subNilaiDeal" class="sub"></div>
+            </div>
+            <div class="ajl-kpi">
+                <div class="lbl"><i class="fa-solid fa-percent bg-sky-50 text-sky-700"></i>Tingkat konversi</div>
+                <div id="statConv" class="val">-</div>
+                <div id="subConv" class="sub">Deal ÷ SPH terbit</div>
+            </div>
+        </section>
+
+        <!-- KPI INVOICE + METRIK -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="card-dark rounded-xl p-5 lg:col-span-1">
+                <h3 class="text-sm font-semibold text-slate-900 mb-4">Penagihan</h3>
+                <dl class="space-y-3 text-sm">
+                    <div class="flex items-start justify-between gap-3">
+                        <dt class="text-slate-500">Omset invoice terbit<div id="invJumlah" class="text-xs text-slate-400"></div></dt>
+                        <dd id="invOmset" class="font-bold text-slate-900 text-right">-</dd>
+                    </div>
+                    <div class="flex items-start justify-between gap-3 pt-3 border-t border-slate-100">
+                        <dt class="text-slate-500">DP diterima<div id="invDPSub" class="text-xs text-slate-400"></div></dt>
+                        <dd id="invDP" class="font-bold text-slate-900 text-right">-</dd>
+                    </div>
+                    <div class="flex items-start justify-between gap-3 pt-3 border-t border-slate-100">
+                        <dt class="text-slate-500">Piutang belum dibayar<div id="invBelumSub" class="text-xs text-slate-400"></div></dt>
+                        <dd id="invBelum" class="font-bold text-amber-700 text-right">-</dd>
+                    </div>
+                </dl>
+            </div>
+            <div class="card-dark rounded-xl p-5 lg:col-span-2">
+                <h3 class="text-sm font-semibold text-slate-900 mb-4">Status penawaran</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div><p class="text-xs text-slate-500">Menunggu keputusan</p><p id="statPending" class="text-xl font-bold text-amber-700 mt-1">-</p><p id="subPending" class="text-xs text-slate-400 mt-0.5">belum ada keputusan</p></div>
+                    <div><p class="text-xs text-slate-500">Batal</p><p id="statCancel" class="text-xl font-bold text-red-700 mt-1">-</p><p id="subCancel" class="text-xs text-slate-400 mt-0.5"></p></div>
+                    <div><p class="text-xs text-slate-500">Rata-rata waktu keputusan</p><p id="statLama" class="text-xl font-bold text-slate-900 mt-1">-</p><p id="subLama" class="text-xs text-slate-400 mt-0.5">dari SPH terbit sampai deal/batal</p></div>
+                    <div><p class="text-xs text-slate-500">Menunggu &gt; 14 hari</p><p id="statGantung" class="text-xl font-bold text-red-700 mt-1">-</p><p id="subGantung" class="text-xs text-slate-400 mt-0.5">perlu ditindaklanjuti</p></div>
+                </div>
+                <div class="mt-5">
+                    <div class="flex h-2.5 rounded-full overflow-hidden bg-slate-100" id="barStatus"></div>
+                    <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-xs text-slate-500" id="legendStatus"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GRAFIK -->
+        <section class="card-dark rounded-xl p-5 md:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-4">
+                <h3 id="judulKurva" class="text-sm font-semibold text-slate-900"></h3>
+                <p class="text-xs text-slate-500">Jumlah SPH per bulan terbit · garis = tingkat konversi</p>
+            </div>
+            <div class="relative h-[300px] md:h-[320px] w-full"><canvas id="sphTrendChart"></canvas></div>
+        </section>
+
+        <!-- FOLLOW-UP, PELANGGAN, ALASAN BATAL -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="card-dark rounded-xl p-5">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-semibold text-slate-900">Prioritas follow-up</h3>
+                    <a href="riwayat-sph.html" class="text-xs text-red-700 hover:text-red-800 font-semibold">Kelola &rarr;</a>
+                </div>
+                <div id="listFollowup" class="space-y-2 text-sm"></div>
+            </div>
+            <div class="card-dark rounded-xl p-5">
+                <h3 class="text-sm font-semibold text-slate-900 mb-3">Pelanggan teratas</h3>
+                <div id="listPelanggan" class="space-y-2 text-sm"></div>
+            </div>
+            <div class="card-dark rounded-xl p-5">
+                <h3 class="text-sm font-semibold text-slate-900 mb-3">Alasan batal terbanyak</h3>
+                <div id="listAlasan" class="space-y-2 text-sm"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // ===== Pengaturan skor prioritas (usulan, sesuaikan bersama pemilik) =====
+        // Skor 0-100 dihitung dari aturan, bukan prediksi statistik.
+        const CONFIG = {
+            bobot: { umur: 40, jedaFollowup: 30, nilai: 15, winRate: 15 },
+            batasUmurHari: 30,       // umur SPH maksimum yang dihitung
+            batasJedaHari: 14,       // jeda sejak kontak terakhir maksimum yang dihitung
+            nilaiBesar: 50000000,    // nilai penawaran dengan bobot penuh
+            nilaiSedang: 10000000,   // nilai penawaran dengan bobot setengah
+            ambangTinggi: 60,        // skor >= ini: Tinggi
+            ambangSedang: 35         // skor >= ini: Sedang, selain itu Rendah
+        };
+
+        const NAMA_BULAN = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+        const PETA_BULAN = { jan:0, feb:1, mar:2, apr:3, mei:4, may:4, jun:5, jul:6, agu:7, agt:7, ags:7, aug:7, sep:8, okt:9, oct:9, nov:10, des:11, dec:11 };
+        
+        // ===== Penyimpanan (prototipe: localStorage) =====
+        function getStoredData() {
+            const data = JSON.parse(localStorage.getItem('data_sph')) || [];
+            data.forEach(item => {
+                if (!item.status) item.status = 'Menunggu';
+                if (!Array.isArray(item.followups)) item.followups = [];
+            });
+            return data;
+        }
+        function simpanData(data) { localStorage.setItem('data_sph', JSON.stringify(data)); }
+
+        // ===== Utilitas tanggal dan teks =====
+        function esc(s) {
+            return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+        }
+        function hariIniISO() {
+            const d = new Date();
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+        function parseTanggal(str) {
+            if (!str) return null;
+            str = String(str).trim();
+            let m = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+            if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+            m = str.match(/(\d{1,2})\s+([A-Za-z]+)\.?\s+(\d{4})/);
+            if (m) {
+                const bln = PETA_BULAN[m[2].slice(0, 3).toLowerCase()];
+                if (bln !== undefined) return new Date(+m[3], bln, +m[1]);
+            }
+            m = str.match(/(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/);
+            if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
+            return null;
+        }
+        function formatTanggal(d) {
+            if (!(d instanceof Date)) d = parseTanggal(d);
+            if (!d) return '-';
+            return String(d.getDate()).padStart(2, '0') + ' ' + NAMA_BULAN[d.getMonth()] + ' ' + d.getFullYear();
+        }
+        function selisihHari(dari, ke) {
+            const a = new Date(dari.getFullYear(), dari.getMonth(), dari.getDate());
+            const b = new Date(ke.getFullYear(), ke.getMonth(), ke.getDate());
+            return Math.max(0, Math.round((b - a) / 86400000));
+        }
+        function getNilai(item) {
+            const kandidat = [item.total, item.grandTotal, item.grand_total, item.totalHarga, item.nilai];
+            for (const v of kandidat) {
+                if (v === undefined || v === null || v === '') continue;
+                const angka = typeof v === 'number' ? v : Number(String(v).replace(/[^\d]/g, ''));
+                if (!isNaN(angka) && angka > 0) return angka;
+            }
+            return 0;
+        }
+
+        // ===== Skor prioritas follow-up (berbasis aturan) =====
+        function hitungWinRate(semua) {
+            const peta = {};
+            semua.forEach(i => {
+                const k = String(i.perusahaan || '').trim().toLowerCase();
+                if (!peta[k]) peta[k] = { deal: 0, batal: 0 };
+                if (i.status === 'Deal') peta[k].deal++;
+                if (i.status === 'Batal') peta[k].batal++;
+            });
+            return peta;
+        }
+        function hitungPrioritas(item, petaWin) {
+            if (item.status !== 'Menunggu') return null;
+            const sekarang = new Date();
+            const tglSph = parseTanggal(item.tanggal);
+            const umur = tglSph ? selisihHari(tglSph, sekarang) : 0;
+
+            let kontakTerakhir = tglSph;
+            item.followups.forEach(f => {
+                const t = parseTanggal(f.tanggal);
+                if (t && (!kontakTerakhir || t > kontakTerakhir)) kontakTerakhir = t;
+            });
+            const jeda = kontakTerakhir ? selisihHari(kontakTerakhir, sekarang) : 0;
+
+            const nilai = getNilai(item);
+            const k = String(item.perusahaan || '').trim().toLowerCase();
+            const w = petaWin[k] || { deal: 0, batal: 0 };
+            const diputuskan = w.deal + w.batal;
+            const rate = diputuskan > 0 ? w.deal / diputuskan : 0.5;
+
+            const b = CONFIG.bobot;
+            const sUmur = b.umur * Math.min(umur, CONFIG.batasUmurHari) / CONFIG.batasUmurHari;
+            const sJeda = b.jedaFollowup * Math.min(jeda, CONFIG.batasJedaHari) / CONFIG.batasJedaHari;
+            const sNilai = nilai >= CONFIG.nilaiBesar ? b.nilai : (nilai >= CONFIG.nilaiSedang ? b.nilai / 2 : 0);
+            const sWin = b.winRate * rate;
+            const skor = Math.round(sUmur + sJeda + sNilai + sWin);
+
+            const label = skor >= CONFIG.ambangTinggi ? 'Tinggi' : (skor >= CONFIG.ambangSedang ? 'Sedang' : 'Rendah');
+            return { skor, label, umur, jeda };
+        }
+
+        // ===== Dashboard =====
+        let myChart = null;
+        const rpf = n => 'Rp ' + (Number(n) || 0).toLocaleString('id-ID');
+        const pct = r => r === null ? '-' : (Math.round(r * 10) / 10).toString().replace('.', ',') + '%';
+        function baca(k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } }
+        // Tanggal SPH: pakai tanggalISO bila ada, jika tidak baca teks "22 Okt 2026"
+        function tglSPH(i) { return parseTanggal(i.tanggalISO || i.tanggal); }
+        function statusBaku(s) { s = String(s || '').toLowerCase(); return s === 'deal' ? 'Deal' : (s === 'batal' || s === 'cancel' ? 'Batal' : 'Menunggu'); }
+        function ambilPerPelanggan(daftar) {
+            const peta = {};
+            daftar.forEach(i => {
+                const k = String(i.perusahaan || '').trim().toLowerCase();
+                if (!k) return;
+                if (!peta[k]) peta[k] = { nama: i.perusahaan, n: 0, deal: 0, batal: 0, nilaiDeal: 0 };
+                peta[k].n++;
+                if (i.s === 'Deal') { peta[k].deal++; peta[k].nilaiDeal += getNilai(i); }
+                if (i.s === 'Batal') peta[k].batal++;
+            });
+            return Object.values(peta);
+        }
+
+        function isiFilterTahun(sph, inv) {
+            const sel = document.getElementById('filterTahun');
+            const dipilih = sel.value;                       // kosong saat halaman pertama dibuka
+            const tahunSPH = [];
+            sph.forEach(i => { const d = tglSPH(i); if (d) tahunSPH.push(d.getFullYear()); });
+            const set = new Set([new Date().getFullYear(), ...tahunSPH]);
+            inv.forEach(i => { const d = parseTanggal(i.tanggalISO || i.tanggal); if (d) set.add(d.getFullYear()); });
+            const tahun = Array.from(set).sort((a, b) => b - a);
+            sel.innerHTML = tahun.map(t => `<option value="${t}">${t}</option>`).join('');
+            // Pertama kali dibuka: tahun SPH terbaru. Setelahnya: pilihan pengguna dipertahankan.
+            const awal = tahunSPH.length ? Math.max(...tahunSPH) : new Date().getFullYear();
+            sel.value = dipilih && tahun.includes(Number(dipilih)) ? dipilih : String(awal);
+        }
+
+        function loadDashboardData() {
+            const semua = getStoredData().map(i => ({ ...i, s: statusBaku(i.status), d: tglSPH(i) }));
+            const inv = baca('data_invoice');
+            isiFilterTahun(semua, inv);
+            const tahun = Number(document.getElementById('filterTahun').value);
+            document.getElementById('judulKurva').innerText = `Tren SPH ${tahun}`;
+
+            const dataTahun = semua.filter(i => i.d && i.d.getFullYear() === tahun);
+            const total = dataTahun.length;
+            const deal = dataTahun.filter(i => i.s === 'Deal');
+            const batal = dataTahun.filter(i => i.s === 'Batal');
+            const menunggu = dataTahun.filter(i => i.s === 'Menunggu');
+            const diputuskan = deal.length + batal.length;
+
+            // KPI penawaran
+            document.getElementById('statTotal').innerText = total;
+            const nilaiSemua = dataTahun.reduce((s, i) => s + getNilai(i), 0);
+            document.getElementById('subTotal').innerText = total ? 'nilai penawaran ' + rpf(nilaiSemua) : 'belum ada SPH pada ' + tahun;
+            document.getElementById('subPending').innerText = menunggu.length ? 'senilai ' + rpf(menunggu.reduce((s, i) => s + getNilai(i), 0)) : 'tidak ada';
+            // Bilah komposisi status
+            const komp = [['Deal', deal.length, 'bg-emerald-600'], ['Menunggu', menunggu.length, 'bg-amber-500'], ['Batal', batal.length, 'bg-red-600']];
+            document.getElementById('barStatus').innerHTML = total ? komp.filter(k => k[1]).map(k => `<div class="${k[2]}" style="width:${k[1] / total * 100}%"></div>`).join('') : '';
+            document.getElementById('legendStatus').innerHTML = komp.map(k => `<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ${k[2]}"></span>${k[0]} ${k[1]}${total ? ' (' + pct(k[1] / total * 100) + ')' : ''}</span>`).join('');
+            document.getElementById('statDeal').innerText = deal.length;
+            document.getElementById('statPending').innerText = menunggu.length;
+            document.getElementById('statCancel').innerText = batal.length;
+            document.getElementById('subDeal').innerText = diputuskan ? 'win rate ' + pct(deal.length / diputuskan * 100) + ' dari yang diputuskan' : 'belum ada keputusan';
+            document.getElementById('subCancel').innerText = batal.length ? 'alasan tercatat: ' + batal.filter(i => i.alasanBatal).length : '';
+            document.getElementById('statConv').innerText = total ? pct(deal.length / total * 100) : '-';
+            document.getElementById('subConv').innerText = total ? deal.length + ' deal dari ' + total + ' SPH terbit' : 'belum ada SPH pada tahun ini';
+
+            const nilaiDeal = deal.reduce((s, i) => s + getNilai(i), 0);
+            const adaNilai = dataTahun.some(i => getNilai(i) > 0);
+            document.getElementById('statNilaiDeal').innerText = adaNilai ? rpf(nilaiDeal) : '-';
+            document.getElementById('subNilaiDeal').innerText = adaNilai ? pct(nilaiDeal / (nilaiSemua || 1) * 100) + ' dari total nilai penawaran' : 'nilai SPH belum tersimpan';
+
+            const lama = dataTahun.filter(i => i.s !== 'Menunggu' && i.tanggalKeputusan && i.d).map(i => {
+                const k = parseTanggal(i.tanggalKeputusan);
+                return k ? selisihHari(i.d, k) : null;
+            }).filter(x => x !== null);
+            document.getElementById('statLama').innerText = lama.length ? (Math.round(lama.reduce((a, b) => a + b, 0) / lama.length * 10) / 10).toString().replace('.', ',') + ' hari' : '-';
+
+            const petaWin = hitungWinRate(semua);
+            const antrean = semua.filter(i => i.s === 'Menunggu').map(i => ({ i, p: hitungPrioritas({ ...i, status: 'Menunggu' }, petaWin) })).filter(x => x.p);
+            document.getElementById('statGantung').innerText = antrean.filter(x => x.p.umur > 14).length;
+
+            // Invoice
+            const invTahun = inv.filter(i => { const d = parseTanggal(i.tanggalISO || i.tanggal); return d && d.getFullYear() === tahun; });
+            document.getElementById('invOmset').innerText = rpf(invTahun.reduce((s, i) => s + (i.total || 0), 0));
+            document.getElementById('invJumlah').innerText = invTahun.length + ' invoice pada ' + tahun;
+            const belum = inv.filter(i => i.status !== 'Lunas');
+            document.getElementById('invBelum').innerText = rpf(belum.reduce((s, i) => s + ((i.total || 0) - (i.dp || 0)), 0));
+            document.getElementById('invBelumSub').innerText = belum.length + ' invoice belum lunas · semua tahun';
+            const dp = invTahun.filter(i => i.status === 'DP Diterima');
+            document.getElementById('invDP').innerText = rpf(dp.reduce((s, i) => s + (i.dp || 0), 0));
+            document.getElementById('invDPSub').innerText = dp.length + ' invoice dengan DP';
+
+            // Follow-up teratas
+            document.getElementById('listFollowup').innerHTML = antrean.length ? antrean.sort((a, b) => b.p.skor - a.p.skor).slice(0, 5).map(({ i, p }) => {
+                const w = p.label === 'Tinggi' ? 'text-red-700' : (p.label === 'Sedang' ? 'text-amber-700' : 'text-emerald-700');
+                return `<div class="flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 border border-slate-100 hover:bg-slate-50">
+                    <div class="min-w-0"><div class="font-semibold text-slate-800 truncate">${esc(i.perusahaan)}</div><div class="text-xs text-slate-500">${esc(i.no)} · ${rpf(getNilai(i))} · ${p.umur} hari</div></div>
+                    <span class="text-xs font-bold px-2 py-0.5 rounded-full ${p.label === 'Tinggi' ? 'bg-red-50' : (p.label === 'Sedang' ? 'bg-amber-50' : 'bg-emerald-50')} ${w}">${p.label}</span></div>`;
+            }).join('') : '<p class="text-slate-500">Tidak ada SPH yang menunggu keputusan.</p>';
+
+            // Peringkat pelanggan
+            const pel = ambilPerPelanggan(dataTahun).sort((a, b) => b.nilaiDeal - a.nilaiDeal || b.deal - a.deal || b.n - a.n).slice(0, 5);
+            document.getElementById('listPelanggan').innerHTML = pel.length ? pel.map((p, n) => {
+                const k = p.deal + p.batal;
+                return `<div class="flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 border border-slate-100 hover:bg-slate-50">
+                    <div class="min-w-0"><div class="font-semibold text-slate-800 truncate">${n + 1}. ${esc(p.nama)}</div><div class="text-xs text-slate-500">${p.n} SPH · ${p.deal} deal · ${p.batal} batal</div></div>
+                    <span class="text-xs font-semibold text-slate-700 whitespace-nowrap">${rpf(p.nilaiDeal)}</span></div>`;
+            }).join('') : '<p class="text-slate-500">Belum ada data pada tahun ini.</p>';
+
+            // Alasan batal
+            const peta = {};
+            batal.forEach(i => { const a = String(i.alasanBatal || '').trim(); if (!a) return; const k = a.toLowerCase(); peta[k] = peta[k] || { a: a, n: 0 }; peta[k].n++; });
+            const alasan = Object.values(peta).sort((a, b) => b.n - a.n).slice(0, 5);
+            document.getElementById('listAlasan').innerHTML = alasan.length ? alasan.map(x =>
+                `<div class="flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 border border-slate-100"><span class="text-slate-700">${esc(x.a)}</span><span class="text-xs font-bold text-red-700 bg-red-50 px-2 py-0.5 rounded-full">${x.n}×</span></div>`).join('')
+                : '<p class="text-slate-500">Belum ada SPH berstatus Batal dengan alasan.</p>';
+
+            // Grafik
+            const perBulan = f => { const a = new Array(12).fill(0); dataTahun.filter(f).forEach(i => a[i.d.getMonth()]++); return a; };
+            const dB = perBulan(i => i.s === 'Deal'), pB = perBulan(i => i.s === 'Menunggu'), cB = perBulan(i => i.s === 'Batal'), tB = perBulan(() => true);
+            const rate = tB.map((t, k) => t ? Math.round(dB[k] / t * 1000) / 10 : null);
+            const ctx = document.getElementById('sphTrendChart').getContext('2d');
+            if (myChart) myChart.destroy();
+            myChart = new Chart(ctx, {
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+                    datasets: [
+                        { type: 'bar', label: 'Deal', data: dB, backgroundColor: '#059669', stack: 's', borderRadius: 3, maxBarThickness: 34, order: 2 },
+                        { type: 'bar', label: 'Menunggu', data: pB, backgroundColor: '#f59e0b', stack: 's', borderRadius: 3, maxBarThickness: 34, order: 2 },
+                        { type: 'bar', label: 'Batal', data: cB, backgroundColor: '#dc2626', stack: 's', borderRadius: 3, maxBarThickness: 34, order: 2 },
+                        { type: 'line', label: 'Konversi (%)', data: rate, borderColor: '#334155', backgroundColor: '#334155', borderWidth: 2, pointRadius: 3, tension: 0, yAxisID: 'y1', spanGaps: true, order: 1 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: '#475569', font: { size: 11, family: 'Plus Jakarta Sans' }, usePointStyle: true, boxWidth: 8 } },
+                        tooltip: { callbacks: { label: c => c.dataset.yAxisID === 'y1' ? ' Konversi: ' + (c.raw == null ? '-' : c.raw + '%') : ' ' + c.dataset.label + ': ' + c.raw + ' SPH' } }
+                    },
+                    scales: {
+                        x: { stacked: true, grid: { display: false }, ticks: { color: '#64748b' } },
+                        y: { stacked: true, beginAtZero: true, grid: { color: '#eef0f3' }, border: { display: false }, ticks: { color: '#64748b', precision: 0 }, title: { display: true, text: 'Jumlah SPH', color: '#94a3b8', font: { size: 11 } } },
+                        y1: { position: 'right', min: 0, max: 100, grid: { drawOnChartArea: false }, border: { display: false }, ticks: { color: '#94a3b8', callback: v => v + '%' } }
+                    }
+                }
+            });
+        }
+
+        loadDashboardData();
+    </script>
+</body>
+</html>
