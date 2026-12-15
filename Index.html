@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory - Agung Jaya Listrik</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0d1117; color: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; }
+    main { max-width: 1000px; margin: auto; }
+    header, .panel { background: #161b22; border: 1px solid #29313d; border-radius: 14px; padding: 20px; }
+    header { margin-bottom: 18px; }
+    h1 { margin: 0; font-size: 20px; }
+    h2 { margin: 0 0 16px; font-size: 16px; }
+    p { color: #94a3b8; font-size: 13px; }
+    .layout { display: grid; grid-template-columns: minmax(240px, 320px) 1fr; gap: 18px; align-items: start; }
+    label { display: block; margin: 12px 0 5px; color: #cbd5e1; font-size: 12px; }
+    input { width: 100%; padding: 10px; border: 1px solid #374151; border-radius: 8px; background: #0d1117; color: white; }
+    button { border: 0; border-radius: 8px; padding: 9px 12px; cursor: pointer; font-weight: 600; }
+    button:disabled { opacity: .6; cursor: wait; }
+    .primary { margin-top: 16px; background: #dc2626; color: white; }
+    .secondary { background: #334155; color: white; }
+    .danger { background: transparent; color: #f87171; }
+    .actions { display: flex; gap: 8px; }
+    .actions button { padding: 6px 9px; }
+    #status { min-height: 20px; margin: 10px 0; font-size: 13px; }
+    #status.error { color: #fca5a5; }
+    #status.success { color: #86efac; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 11px 9px; border-bottom: 1px solid #29313d; text-align: left; }
+    th { color: #94a3b8; font-size: 11px; text-transform: uppercase; }
+    td.number, th.number { text-align: right; white-space: nowrap; }
+    td.actions-cell, th.actions-cell { text-align: center; }
+    @media (max-width: 720px) {
+      body { padding: 14px; }
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Inventory &amp; Stok Material</h1>
+      <p>Data tersimpan langsung di Google Sheets.</p>
+    </header>
+    <div id="status" role="status" aria-live="polite"></div>
+    <div class="layout">
+      <section class="panel">
+        <h2 id="formTitle">Tambah Material</h2>
+        <form id="itemForm">
+          <input type="hidden" id="itemId">
+          <label for="nama">Nama barang</label>
+          <input id="nama" required maxlength="200">
+          <label for="stok">Stok</label>
+          <input id="stok" type="number" min="0" step="any" required>
+          <label for="satuan">Satuan</label>
+          <input id="satuan" required maxlength="50">
+          <label for="harga">Harga satuan (Rp)</label>
+          <input id="harga" type="number" min="0" step="any" required>
+          <div class="actions">
+            <button id="saveButton" class="primary" type="submit">Simpan</button>
+            <button id="cancelButton" class="secondary" type="button" hidden>Batal</button>
+          </div>
+        </form>
+      </section>
+      <section class="panel">
+        <h2>Daftar Barang</h2>
+        <p>Untuk memindahkan data dari halaman inventory lama, pilih file cadangan JSON. Import hanya dapat dilakukan saat spreadsheet masih kosong.</p>
+        <div class="actions">
+          <input id="backupFile" type="file" accept="application/json,.json" aria-label="File cadangan inventory">
+          <button id="importButton" class="secondary" type="button">Import Cadangan</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Nama barang</th><th class="number">Stok</th><th>Satuan</th><th class="number">Harga</th><th class="actions-cell">Aksi</th></tr>
+            </thead>
+            <tbody id="inventoryRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const form = document.getElementById('itemForm');
+    const rows = document.getElementById('inventoryRows');
+    const statusBox = document.getElementById('status');
+    const saveButton = document.getElementById('saveButton');
+    const cancelButton = document.getElementById('cancelButton');
+    const importButton = document.getElementById('importButton');
+    let inventory = [];
+
+    function setStatus(message, type) {
+      statusBox.textContent = message || '';
+      statusBox.className = type || '';
+    }
+
+    function setBusy(busy) {
+      saveButton.disabled = busy;
+      saveButton.textContent = busy ? 'Menyimpan...' : (document.getElementById('itemId').value ? 'Simpan Perubahan' : 'Simpan');
+    }
+
+    function loadInventory(successMessage) {
+      setStatus('Memuat data dari spreadsheet...');
+      google.script.run
+        .withSuccessHandler(data => {
+          inventory = data;
+          renderInventory();
+          setStatus(successMessage || '');
+          if (successMessage) statusBox.classList.add('success');
+        })
+        .withFailureHandler(error => setStatus(error.message || 'Gagal memuat inventory.', 'error'))
+        .getInventory();
+    }
+
+    function renderInventory() {
+      rows.replaceChildren();
+      if (!inventory.length) {
+        const row = document.createElement('tr');
+        const cell = document.createElement('td');
+        cell.colSpan = 5;
+        cell.textContent = 'Belum ada barang. Tambahkan barang melalui formulir.';
+        row.appendChild(cell);
+        rows.appendChild(row);
+        return;
+      }
+
+      inventory.forEach(item => {
+        const row = document.createElement('tr');
+        [item.nama, Number(item.stok).toLocaleString('id-ID'), item.satuan,
+          'Rp ' + Number(item.harga).toLocaleString('id-ID')].forEach((value, index) => {
+          const cell = document.createElement('td');
+          cell.textContent = value;
+          if (index === 1 || index === 3) cell.className = 'number';
+          row.appendChild(cell);
+        });
+
+        const actionCell = document.createElement('td');
+        actionCell.className = 'actions-cell';
+        const actions = document.createElement('div');
+        actions.className = 'actions';
+        const editButton = document.createElement('button');
+        editButton.type = 'button';
+        editButton.className = 'secondary';
+        editButton.textContent = 'Edit';
+        editButton.addEventListener('click', () => editItem(item));
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.className = 'danger';
+        deleteButton.textContent = 'Hapus';
+        deleteButton.addEventListener('click', () => removeItem(item));
+        actions.append(editButton, deleteButton);
+        actionCell.appendChild(actions);
+        row.appendChild(actionCell);
+        rows.appendChild(row);
+      });
+    }
+
+    function editItem(item) {
+      document.getElementById('itemId').value = item.id;
+      document.getElementById('nama').value = item.nama;
+      document.getElementById('stok').value = item.stok;
+      document.getElementById('satuan').value = item.satuan;
+      document.getElementById('harga').value = item.harga;
+      document.getElementById('formTitle').textContent = 'Edit Material';
+      cancelButton.hidden = false;
+      setBusy(false);
+    }
+
+    function resetForm() {
+      form.reset();
+      document.getElementById('itemId').value = '';
+      document.getElementById('formTitle').textContent = 'Tambah Material';
+      cancelButton.hidden = true;
+      setBusy(false);
+      setStatus('');
+    }
+
+    function removeItem(item) {
+      if (!confirm('Hapus ' + item.nama + ' dari inventory?')) return;
+      setStatus('Menghapus barang...');
+      google.script.run
+        .withSuccessHandler(() => {
+          setStatus('Barang berhasil dihapus.', 'success');
+          loadInventory();
+        })
+        .withFailureHandler(error => setStatus(error.message || 'Gagal menghapus barang.', 'error'))
+        .deleteInventory(item.id);
+    }
+
+    function importBackup() {
+      const file = document.getElementById('backupFile').files[0];
+      if (!file) {
+        setStatus('Pilih file cadangan JSON terlebih dahulu.', 'error');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        let items;
+        try {
+          items = JSON.parse(reader.result);
+        } catch (error) {
+          setStatus('File cadangan bukan JSON yang valid.', 'error');
+          return;
+        }
+        if (!Array.isArray(items) || !items.length) {
+          setStatus('File cadangan tidak berisi daftar barang.', 'error');
+          return;
+        }
+        if (!confirm('Import ' + items.length + ' barang? Spreadsheet harus masih kosong.')) return;
+
+        importButton.disabled = true;
+        setStatus('Mengimpor cadangan ke Google Sheets...');
+        google.script.run
+          .withSuccessHandler(count => {
+            importButton.disabled = false;
+            document.getElementById('backupFile').value = '';
+            loadInventory(count + ' barang berhasil diimpor.');
+          })
+          .withFailureHandler(error => {
+            importButton.disabled = false;
+            setStatus(error.message || 'Gagal mengimpor cadangan.', 'error');
+          })
+          .importInventory(items);
+      };
+      reader.onerror = () => setStatus('Gagal membaca file cadangan.', 'error');
+      reader.readAsText(file);
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const item = {
+        id: document.getElementById('itemId').value,
+        nama: document.getElementById('nama').value,
+        stok: document.getElementById('stok').value,
+        satuan: document.getElementById('satuan').value,
+        harga: document.getElementById('harga').value
+      };
+      setBusy(true);
+      setStatus('Menyimpan ke Google Sheets...');
+      google.script.run
+        .withSuccessHandler(() => {
+          resetForm();
+          loadInventory('Perubahan berhasil disimpan ke Google Sheets.');
+        })
+        .withFailureHandler(error => {
+          setBusy(false);
+          setStatus(error.message || 'Gagal menyimpan perubahan.', 'error');
+        })
+        .saveInventory(item);
+    });
+
+    cancelButton.addEventListener('click', resetForm);
+    importButton.addEventListener('click', importBackup);
+    loadInventory();
+  </script>
+</body>
+</html>

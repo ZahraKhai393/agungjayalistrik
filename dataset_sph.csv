@@ -1,0 +1,251 @@
+no_sph;nama_klien;kategori_klien;nilai_sph;jumlah_item;total_qty;diskon_persen;lama_tunggu_hari;jumlah_followup;histori_repeat_order;status_sph
+SPH-2024-001;CV Makmur Sentosa;Kontraktor;29000000;13;121;3;35;0;1;Batal
+SPH-2024-002;CV Sinar Terang Abadi;Kontraktor;26400000;22;358;3;13;4;1;Deal
+SPH-2024-003;Ibu Ratna (Renovasi Rumah);Perorangan;6400000;1;15;3;22;2;0;Deal
+SPH-2024-004;Toko Abadi Jaya Lampu;Toko Listrik;12300000;8;246;10;17;0;1;Batal
+SPH-2024-005;Ibu Maya (Kos-kosan 2 Lantai);Perorangan;6800000;1;40;2;24;4;1;Deal
+SPH-2024-006;PT Wijaya Prima Elektrik;Kontraktor;26800000;15;90;5;7;2;1;Deal
+SPH-2024-007;TB Sumber Rezeki Material;Toko Listrik;11900000;7;209;5;11;4;1;Deal
+SPH-2024-008;Dinas Pekerjaan Umum & Tata Air;Instansi;23400000;18;152;5;21;0;0;Deal
+SPH-2024-009;CV Sinar Terang Abadi;Kontraktor;34000000;8;158;7;14;3;0;Deal
+SPH-2024-010;Ibu Ratna (Renovasi Rumah);Perorangan;2950000;6;40;2;28;4;1;Deal
+SPH-2024-011;SMK Negeri 1 Bidang Elektro;Instansi;19000000;11;86;0;8;1;0;Batal
+SPH-2024-012;Bpk. H. Hendra (Proyek Ruko);Perorangan;4550000;5;34;2;1;0;0;Batal
+SPH-2024-013;Ibu Maya (Kos-kosan 2 Lantai);Perorangan;6250000;3;12;2;28;1;0;Batal
+SPH-2024-014;Kantor Kecamatan Sukamaju;Instansi;33900000;12;94;5;20;4;0;Deal
+SPH-2024-015;PT Surya Kencana Konstruksi;Kontraktor;23400000;22;50;7;32;0;1;Deal
+SPH-2024-016;TB Sumber Rezeki Material;Toko Listrik;17200000;7;91;5;16;4;0;Batal
+SPH-2024-017;PT Wijaya Prima Elektrik;Kontraktor;46300000;23;442;5;9;3;0;Deal
+SPH-2024-018;Ibu Maya (Kos-kosan 2 Lantai);Perorangan;5250000;5;32;0;35;1;1;Batal
+SPH-2024-019;Toko Listrik Bintang 99;Toko Listrik;15400000;10;162;12;8;1;0;Deal
+SPH-2024-020;Toko Abadi Jaya Lampu;Toko Listrik;14400000;12;86;5;5;3;1;Deal
+SPH-2024-021;SMK Negeri 1 Bidang Elektro;Instansi;13200000;9;76;5;16;2;1;Deal
+SPH-2024-022;RSUD Cipta Sehat;Instansi;33200000;18;282;0;31;3;0;Batal
+SPH-2024-023;CV Makmur Sentosa;Kontraktor;32200000;19;289;3;7;1;1;Deal
+SPH-2024-024;Toko Abadi Jaya Lampu;Toko Listrik;7500000;6;78;12;9;2;0;Deal
+SPH-2024-025;Ibu Ratna (Renovasi Rumah);Perorangan;6800000;4;40;0;4;3;1;Batal
+SPH-2024-026;PT Citra Mandiri Teknik;Kontraktor;49100000;13;135;10;32;3;0;Deal
+SPH-2024-027;Toko Listrik Bintang 99;Toko Listrik;8700000;3;129;10;30;2;0;Batal
+SPH-2024-028;Ibu Maya (Kos-kosan 2 Lantai);Perorangan;5100000;2;23;0;4;3;0;Batal
+SPH-2024-029;CV Sinar Terang Abadi;Kontraktor;15900000;24;294;5;4;3;0;Deal
+SPH-2024-030;Dinas Pekerjaan Umum & Tata Air;Instansi;15700000;17;160;2;8;3;1;Deal
+SPH-2024-031;CV Sinar Terang Abadi;Kontraktor;34600000;24;339;7;17;1;1;Deal
+SPH-2024-032;Toko Abadi Jaya Lampu;Toko Listrik;12500000;7;147;10;5;1;1;Deal
+SPH-2024-033;CV Makmur Sentosa;Kontraktor;26100000;14;117;7;5;1;1;Deal
+SPH-2024-034;Dinas Pekerjaan Umum & Tata Air;Instansi;29900000;8;44;5;20;0;0;Batal
+SPH-2024-035;PT Surya Kencana Konstruksi;Kontraktor;48200000;23;129;7;19;4;1;Deal
+SPH-2024-036;Toko Abadi Jaya Lampu;Toko Listrik;15300000;7;159;12;17;0;1;Deal
+SPH-2024-037;Bpk. H. Hendra (Proyek Ruko);Perorangan;1850000;3;13;2;11;3;0;Deal
+SPH-2024-038;Bpk. H. Hendra (Proyek Ruko);Perorangan;2700000;6;14;0;24;4;0;Batal
+SPH-2024-039;Bpk. H. Hendra (Proyek Ruko);Perorangan;4150000;1;27;0;16;0;1;Batal
+SPH-2024-040;Ibu Maya (Kos-kosan 2 Lantai);Perorangan;4700000;5;14;0;11;1;0;Batal
+SPH-2024-041;PT Citra Mandiri Teknik;Kontraktor;49000000;19;392;5;18;1;1;Deal
+SPH-2024-042;CV Makmur Sentosa;Kontraktor;14000000;21;163;5;30;2;1;Deal
+SPH-2024-043;SMK Negeri 1 Bidang Elektro;Instansi;32100000;10;208;2;5;2;1;Deal
+SPH-2024-044;Bpk. Dedi Kurniawan (Instalasi Kafe);Perorangan;7000000;5;26;0;8;2;0;Deal
+SPH-2024-045;Kantor Kecamatan Sukamaju;Instansi;30900000;9;200;2;33;0;1;Batal
+SPH-2024-046;RSUD Cipta Sehat;Instansi;33000000;4;140;2;28;0;1;Batal
+SPH-2024-047;Toko Abadi Jaya Lampu;Toko Listrik;15600000;4;214;10;33;2;1;Batal
+SPH-2024-048;Toko Abadi Jaya Lampu;Toko Listrik;11000000;5;79;12;25;1;1;Batal
+SPH-2024-049;Toko Listrik Terang Bersama;Toko Listrik;17200000;7;103;8;28;4;1;Batal
+SPH-2024-050;Toko Abadi Jaya Lampu;Toko Listrik;13100000;6;160;12;11;0;1;Deal
+SPH-2024-051;Toko Abadi Jaya Lampu;Toko Listrik;18300000;6;202;10;15;1;1;Deal
+SPH-2024-052;CV Sinar Terang Abadi;Kontraktor;36500000;8;283;10;13;3;1;Deal
+SPH-2024-053;SMK Negeri 1 Bidang Elektro;Instansi;32600000;18;94;2;15;1;1;Batal
+SPH-2024-054;Bpk. Dedi Kurniawan (Instalasi Kafe);Perorangan;5400000;1;34;0;30;4;0;Batal
+SPH-2024-055;Toko Abadi Jaya Lampu;Toko Listrik;17700000;12;238;12;29;1;0;Batal
+SPH-2024-056;Bpk. Agus Salim (Gudang Pabrik);Perorangan;6200000;6;22;3;16;2;0;Deal
+SPH-2024-057;Toko Listrik Terang Bersama;Toko Listrik;11600000;11;50;8;10;1;1;Deal
+SPH-2024-058;PT Surya Kencana Konstruksi;Kontraktor;16600000;19;219;10;27;0;0;Batal
+SPH-2024-059;Bpk. H. Hendra (Proyek Ruko);Perorangan;6250000;6;6;3;31;0;0;Batal
+SPH-2024-060;Toko Listrik Terang Bersama;Toko Listrik;17400000;9;167;8;32;1;0;Deal
+SPH-2024-061;Bpk. Agus Salim (Gudang Pabrik);Perorangan;4300000;6;30;0;30;1;1;Batal
+SPH-2024-062;Ibu Maya (Kos-kosan 2 Lantai);Perorangan;4600000;5;47;0;6;3;1;Deal
+SPH-2024-063;Ibu Ratna (Renovasi Rumah);Perorangan;3850000;3;18;3;21;2;1;Batal
+SPH-2024-064;Toko Listrik Bintang 99;Toko Listrik;18300000;9;94;5;31;0;1;Batal
+SPH-2024-065;CV Sinar Terang Abadi;Kontraktor;32100000;8;449;3;2;0;0;Deal
+SPH-2024-066;PT Citra Mandiri Teknik;Kontraktor;27300000;21;392;3;14;3;1;Deal
+SPH-2024-067;TB Sumber Rezeki Material;Toko Listrik;15000000;4;229;8;20;0;1;Batal
+SPH-2024-068;Toko Listrik Terang Bersama;Toko Listrik;17900000;9;131;8;5;3;1;Deal
+SPH-2024-069;SMK Negeri 1 Bidang Elektro;Instansi;34100000;17;101;5;3;2;1;Deal
+SPH-2024-070;TB Sumber Rezeki Material;Toko Listrik;15400000;3;247;12;32;0;1;Batal
+SPH-2024-071;TB Sumber Rezeki Material;Toko Listrik;17200000;5;141;8;34;2;1;Batal
+SPH-2024-072;Ibu Maya (Kos-kosan 2 Lantai);Perorangan;4950000;6;42;2;21;1;0;Batal
+SPH-2024-073;PT Wijaya Prima Elektrik;Kontraktor;35700000;20;341;10;22;0;1;Batal
+SPH-2024-074;Toko Abadi Jaya Lampu;Toko Listrik;9700000;7;117;10;18;4;1;Deal
+SPH-2024-075;RSUD Cipta Sehat;Instansi;33200000;11;163;5;31;3;1;Deal
+SPH-2024-076;PT Citra Mandiri Teknik;Kontraktor;26500000;13;206;7;31;4;1;Deal
+SPH-2024-077;Bpk. H. Hendra (Proyek Ruko);Perorangan;5350000;3;49;3;18;2;0;Deal
+SPH-2024-078;CV Makmur Sentosa;Kontraktor;30700000;23;440;5;13;1;0;Batal
+SPH-2024-079;Kantor Kecamatan Sukamaju;Instansi;37300000;12;184;0;13;2;0;Deal
+SPH-2024-080;Dinas Pekerjaan Umum & Tata Air;Instansi;33000000;6;180;0;4;3;0;Deal
+SPH-2024-081;PT Surya Kencana Konstruksi;Kontraktor;44700000;9;56;7;31;3;1;Deal
+SPH-2024-082;Dinas Pekerjaan Umum & Tata Air;Instansi;22900000;17;284;0;5;2;0;Deal
+SPH-2024-083;CV Sinar Terang Abadi;Kontraktor;46200000;15;93;5;8;3;1;Deal
+SPH-2024-084;SMK Negeri 1 Bidang Elektro;Instansi;26300000;18;266;2;28;2;0;Batal
+SPH-2024-085;CV Sinar Terang Abadi;Kontraktor;44400000;12;370;5;17;0;1;Deal
+SPH-2024-086;Dinas Pekerjaan Umum & Tata Air;Instansi;19700000;10;270;5;31;2;0;Deal
+SPH-2024-087;Toko Listrik Terang Bersama;Toko Listrik;16000000;10;48;8;17;4;0;Batal
+SPH-2024-088;RSUD Cipta Sehat;Instansi;29900000;14;116;2;10;1;0;Deal
+SPH-2024-089;Toko Listrik Terang Bersama;Toko Listrik;17100000;7;142;5;30;2;1;Batal
+SPH-2024-090;Kantor Kecamatan Sukamaju;Instansi;28800000;5;60;2;21;4;0;Deal
+SPH-2024-091;PT Wijaya Prima Elektrik;Kontraktor;42600000;24;350;3;18;4;1;Deal
+SPH-2024-092;Dinas Pekerjaan Umum & Tata Air;Instansi;31900000;18;182;0;28;3;0;Batal
+SPH-2024-093;Bpk. Agus Salim (Gudang Pabrik);Perorangan;4300000;6;11;0;22;3;0;Batal
+SPH-2024-094;Toko Listrik Terang Bersama;Toko Listrik;12500000;11;39;12;6;2;1;Deal
+SPH-2024-095;CV Makmur Sentosa;Kontraktor;34100000;22;50;10;27;0;0;Batal
+SPH-2024-096;TB Sumber Rezeki Material;Toko Listrik;13800000;10;224;5;14;2;1;Deal
+SPH-2024-097;Toko Listrik Terang Bersama;Toko Listrik;15900000;4;37;8;11;2;1;Deal
+SPH-2024-098;Ibu Maya (Kos-kosan 2 Lantai);Perorangan;3600000;1;34;0;10;2;0;Batal
+SPH-2024-099;Toko Listrik Terang Bersama;Toko Listrik;10700000;10;150;8;30;4;1;Deal
+SPH-2024-100;RSUD Cipta Sehat;Instansi;29100000;18;109;0;18;3;0;Deal
+SPH-2024-101;Bpk. Dedi Kurniawan (Instalasi Kafe);Perorangan;800000;6;24;3;10;2;1;Deal
+SPH-2024-102;TB Sumber Rezeki Material;Toko Listrik;16600000;9;146;10;13;1;1;Deal
+SPH-2024-103;SMK Negeri 1 Bidang Elektro;Instansi;27000000;9;282;5;25;3;0;Batal
+SPH-2024-104;PT Surya Kencana Konstruksi;Kontraktor;13800000;22;352;7;7;2;1;Deal
+SPH-2024-105;Ibu Ratna (Renovasi Rumah);Perorangan;3000000;6;14;0;31;2;1;Deal
+SPH-2024-106;Toko Listrik Bintang 99;Toko Listrik;17400000;11;127;10;32;4;1;Deal
+SPH-2024-107;PT Wijaya Prima Elektrik;Kontraktor;42900000;15;166;3;28;0;1;Batal
+SPH-2024-108;CV Makmur Sentosa;Kontraktor;43100000;6;73;7;4;2;1;Deal
+SPH-2024-109;Bpk. H. Hendra (Proyek Ruko);Perorangan;5300000;5;48;0;11;1;1;Deal
+SPH-2024-110;Toko Listrik Bintang 99;Toko Listrik;10200000;12;66;8;30;2;1;Deal
+SPH-2024-111;PT Citra Mandiri Teknik;Kontraktor;36200000;15;396;5;5;2;0;Batal
+SPH-2024-112;Toko Listrik Terang Bersama;Toko Listrik;12800000;7;146;10;13;3;1;Deal
+SPH-2024-113;CV Makmur Sentosa;Kontraktor;39600000;24;201;7;2;1;1;Deal
+SPH-2024-114;CV Sinar Terang Abadi;Kontraktor;44500000;15;447;5;23;1;0;Batal
+SPH-2024-115;Kantor Kecamatan Sukamaju;Instansi;33200000;14;110;5;7;3;0;Deal
+SPH-2024-116;Toko Listrik Terang Bersama;Toko Listrik;5000000;8;217;8;6;2;0;Deal
+SPH-2024-117;Bpk. H. Hendra (Proyek Ruko);Perorangan;2850000;5;28;2;11;2;1;Batal
+SPH-2024-118;Bpk. Agus Salim (Gudang Pabrik);Perorangan;4050000;3;12;3;5;1;0;Batal
+SPH-2024-119;SMK Negeri 1 Bidang Elektro;Instansi;33300000;10;227;0;26;0;0;Batal
+SPH-2024-120;CV Makmur Sentosa;Kontraktor;42500000;14;349;10;24;0;1;Batal
+SPH-2024-121;Bpk. Agus Salim (Gudang Pabrik);Perorangan;6700000;5;25;0;5;3;1;Deal
+SPH-2024-122;Toko Listrik Terang Bersama;Toko Listrik;7700000;3;39;10;32;0;1;Deal
+SPH-2024-123;Ibu Maya (Kos-kosan 2 Lantai);Perorangan;4900000;6;49;3;10;2;1;Deal
+SPH-2024-124;Bpk. Agus Salim (Gudang Pabrik);Perorangan;6850000;3;7;2;14;3;0;Deal
+SPH-2024-125;SMK Negeri 1 Bidang Elektro;Instansi;17300000;14;228;5;23;0;0;Batal
+SPH-2024-126;RSUD Cipta Sehat;Instansi;36900000;17;272;0;14;4;0;Batal
+SPH-2024-127;CV Sinar Terang Abadi;Kontraktor;27600000;10;339;5;5;3;0;Deal
+SPH-2024-128;RSUD Cipta Sehat;Instansi;22300000;16;115;5;1;1;0;Batal
+SPH-2024-129;PT Surya Kencana Konstruksi;Kontraktor;38600000;11;106;3;9;1;0;Deal
+SPH-2024-130;SMK Negeri 1 Bidang Elektro;Instansi;11700000;8;66;0;27;4;0;Batal
+SPH-2024-131;PT Wijaya Prima Elektrik;Kontraktor;45400000;22;353;3;29;4;1;Deal
+SPH-2024-132;CV Sinar Terang Abadi;Kontraktor;48600000;22;204;10;2;0;0;Batal
+SPH-2024-133;Toko Listrik Bintang 99;Toko Listrik;7400000;10;48;5;21;4;1;Deal
+SPH-2024-134;PT Surya Kencana Konstruksi;Kontraktor;41400000;23;414;7;25;4;1;Deal
+SPH-2024-135;Ibu Ratna (Renovasi Rumah);Perorangan;4800000;6;12;0;28;3;0;Batal
+SPH-2024-136;Bpk. H. Hendra (Proyek Ruko);Perorangan;4900000;4;11;2;28;2;0;Batal
+SPH-2024-137;TB Sumber Rezeki Material;Toko Listrik;15800000;10;47;5;6;1;0;Deal
+SPH-2024-138;TB Sumber Rezeki Material;Toko Listrik;14400000;12;173;10;8;2;0;Deal
+SPH-2024-139;Bpk. H. Hendra (Proyek Ruko);Perorangan;6100000;3;43;2;23;0;0;Batal
+SPH-2024-140;RSUD Cipta Sehat;Instansi;28600000;17;95;2;24;0;1;Batal
+SPH-2024-141;SMK Negeri 1 Bidang Elektro;Instansi;35300000;16;53;5;18;0;0;Deal
+SPH-2024-142;Toko Listrik Terang Bersama;Toko Listrik;11900000;5;66;12;5;1;0;Batal
+SPH-2024-143;PT Citra Mandiri Teknik;Kontraktor;38300000;18;264;10;22;1;1;Deal
+SPH-2024-144;Toko Abadi Jaya Lampu;Toko Listrik;14600000;4;43;8;11;4;0;Deal
+SPH-2024-145;PT Wijaya Prima Elektrik;Kontraktor;42200000;21;360;10;27;2;1;Deal
+SPH-2024-146;Bpk. Dedi Kurniawan (Instalasi Kafe);Perorangan;4800000;3;48;3;34;2;1;Deal
+SPH-2024-147;Toko Listrik Bintang 99;Toko Listrik;5900000;6;107;8;9;2;0;Deal
+SPH-2024-148;CV Makmur Sentosa;Kontraktor;44600000;11;116;10;35;1;1;Deal
+SPH-2024-149;TB Sumber Rezeki Material;Toko Listrik;17500000;3;141;5;30;0;1;Batal
+SPH-2024-150;Bpk. H. Hendra (Proyek Ruko);Perorangan;6050000;4;23;0;26;0;0;Batal
+SPH-2024-151;Dinas Pekerjaan Umum & Tata Air;Instansi;31300000;17;225;0;28;0;0;Batal
+SPH-2024-152;Toko Listrik Bintang 99;Toko Listrik;12500000;7;220;10;15;2;1;Deal
+SPH-2024-153;PT Wijaya Prima Elektrik;Kontraktor;20400000;22;149;7;23;1;1;Deal
+SPH-2024-154;PT Surya Kencana Konstruksi;Kontraktor;24000000;10;439;3;12;3;1;Deal
+SPH-2024-155;Ibu Ratna (Renovasi Rumah);Perorangan;6650000;6;45;2;21;1;0;Deal
+SPH-2024-156;Bpk. Agus Salim (Gudang Pabrik);Perorangan;4100000;3;42;0;23;4;0;Deal
+SPH-2024-157;Ibu Ratna (Renovasi Rumah);Perorangan;2050000;3;9;0;33;3;0;Batal
+SPH-2024-158;Ibu Maya (Kos-kosan 2 Lantai);Perorangan;6150000;1;33;0;21;4;0;Deal
+SPH-2024-159;PT Surya Kencana Konstruksi;Kontraktor;35700000;16;415;3;33;1;0;Deal
+SPH-2024-160;Ibu Ratna (Renovasi Rumah);Perorangan;5250000;5;15;2;24;2;0;Batal
+SPH-2024-161;Toko Abadi Jaya Lampu;Toko Listrik;5800000;8;46;10;7;3;1;Deal
+SPH-2024-162;Toko Listrik Terang Bersama;Toko Listrik;17400000;12;68;10;6;3;1;Deal
+SPH-2024-163;TB Sumber Rezeki Material;Toko Listrik;15500000;9;63;5;20;4;1;Deal
+SPH-2024-164;Toko Abadi Jaya Lampu;Toko Listrik;15600000;11;53;12;33;2;0;Deal
+SPH-2024-165;Toko Listrik Terang Bersama;Toko Listrik;9700000;10;79;8;9;1;1;Deal
+SPH-2024-166;CV Makmur Sentosa;Kontraktor;38600000;22;69;7;9;3;1;Deal
+SPH-2024-167;Dinas Pekerjaan Umum & Tata Air;Instansi;32700000;13;124;5;29;0;1;Batal
+SPH-2024-168;SMK Negeri 1 Bidang Elektro;Instansi;31200000;16;269;0;35;1;0;Batal
+SPH-2024-169;Bpk. Agus Salim (Gudang Pabrik);Perorangan;3400000;6;41;3;30;2;0;Batal
+SPH-2024-170;Bpk. Dedi Kurniawan (Instalasi Kafe);Perorangan;6950000;2;43;0;17;0;0;Batal
+SPH-2024-171;TB Sumber Rezeki Material;Toko Listrik;7300000;11;247;5;19;0;1;Batal
+SPH-2024-172;Kantor Kecamatan Sukamaju;Instansi;29300000;17;263;0;15;3;0;Batal
+SPH-2024-173;PT Citra Mandiri Teknik;Kontraktor;33800000;17;170;10;6;2;1;Deal
+SPH-2024-174;Toko Abadi Jaya Lampu;Toko Listrik;17300000;8;232;8;9;1;0;Deal
+SPH-2024-175;Bpk. Agus Salim (Gudang Pabrik);Perorangan;2950000;6;35;3;1;0;0;Deal
+SPH-2024-176;RSUD Cipta Sehat;Instansi;30000000;15;256;0;19;1;0;Deal
+SPH-2024-177;CV Sinar Terang Abadi;Kontraktor;41600000;25;284;3;8;2;1;Deal
+SPH-2024-178;PT Citra Mandiri Teknik;Kontraktor;39700000;10;199;10;1;1;1;Deal
+SPH-2024-179;Bpk. H. Hendra (Proyek Ruko);Perorangan;5850000;5;28;0;34;4;1;Batal
+SPH-2024-180;Bpk. Dedi Kurniawan (Instalasi Kafe);Perorangan;4600000;4;7;3;24;2;0;Batal
+SPH-2024-181;TB Sumber Rezeki Material;Toko Listrik;11800000;4;227;10;9;1;0;Deal
+SPH-2024-182;Toko Abadi Jaya Lampu;Toko Listrik;9000000;10;208;12;12;1;0;Deal
+SPH-2024-183;Ibu Ratna (Renovasi Rumah);Perorangan;3450000;2;7;2;20;4;1;Deal
+SPH-2024-184;Ibu Maya (Kos-kosan 2 Lantai);Perorangan;1750000;6;17;2;23;0;0;Batal
+SPH-2024-185;Toko Abadi Jaya Lampu;Toko Listrik;16900000;9;132;12;25;2;1;Batal
+SPH-2024-186;Bpk. Agus Salim (Gudang Pabrik);Perorangan;4450000;5;22;0;28;0;0;Batal
+SPH-2024-187;Dinas Pekerjaan Umum & Tata Air;Instansi;24800000;5;207;5;19;2;0;Deal
+SPH-2024-188;Bpk. H. Hendra (Proyek Ruko);Perorangan;4850000;4;7;2;28;2;1;Batal
+SPH-2024-189;CV Sinar Terang Abadi;Kontraktor;41500000;17;312;5;2;0;1;Deal
+SPH-2024-190;Ibu Ratna (Renovasi Rumah);Perorangan;2200000;6;28;2;25;4;1;Deal
+SPH-2024-191;PT Surya Kencana Konstruksi;Kontraktor;49600000;17;277;3;9;3;1;Deal
+SPH-2024-192;Toko Abadi Jaya Lampu;Toko Listrik;10300000;4;36;8;32;4;1;Deal
+SPH-2024-193;Ibu Maya (Kos-kosan 2 Lantai);Perorangan;6300000;6;33;0;19;3;1;Deal
+SPH-2024-194;PT Surya Kencana Konstruksi;Kontraktor;35800000;20;94;7;23;0;0;Batal
+SPH-2024-195;Toko Listrik Terang Bersama;Toko Listrik;17400000;5;233;10;33;1;0;Deal
+SPH-2024-196;RSUD Cipta Sehat;Instansi;22400000;11;53;2;24;3;0;Batal
+SPH-2024-197;Ibu Maya (Kos-kosan 2 Lantai);Perorangan;6700000;1;24;3;31;4;1;Deal
+SPH-2024-198;Bpk. H. Hendra (Proyek Ruko);Perorangan;2250000;3;46;0;29;3;0;Batal
+SPH-2024-199;TB Sumber Rezeki Material;Toko Listrik;17200000;11;193;8;9;2;1;Deal
+SPH-2024-200;CV Sinar Terang Abadi;Kontraktor;37900000;15;134;5;21;1;0;Deal
+SPH-2024-201;Bpk. Dedi Kurniawan (Instalasi Kafe);Perorangan;6550000;3;17;2;9;3;0;Deal
+SPH-2024-202;Ibu Maya (Kos-kosan 2 Lantai);Perorangan;5750000;5;42;0;11;4;1;Deal
+SPH-2024-203;Toko Abadi Jaya Lampu;Toko Listrik;14500000;3;50;5;17;1;0;Batal
+SPH-2024-204;Bpk. H. Hendra (Proyek Ruko);Perorangan;1600000;6;39;2;20;3;0;Deal
+SPH-2024-205;Toko Listrik Bintang 99;Toko Listrik;6500000;3;70;12;27;3;1;Deal
+SPH-2024-206;Toko Abadi Jaya Lampu;Toko Listrik;11300000;8;217;10;26;1;1;Batal
+SPH-2024-207;Bpk. Dedi Kurniawan (Instalasi Kafe);Perorangan;4200000;4;12;2;29;1;0;Deal
+SPH-2024-208;CV Sinar Terang Abadi;Kontraktor;33400000;25;264;5;11;2;1;Batal
+SPH-2024-209;Toko Abadi Jaya Lampu;Toko Listrik;8600000;11;149;12;20;3;1;Deal
+SPH-2024-210;Toko Listrik Bintang 99;Toko Listrik;18400000;6;179;10;4;1;1;Deal
+SPH-2024-211;Bpk. Agus Salim (Gudang Pabrik);Perorangan;1050000;1;32;0;17;2;1;Batal
+SPH-2024-212;TB Sumber Rezeki Material;Toko Listrik;5700000;11;79;10;19;0;1;Deal
+SPH-2024-213;Ibu Ratna (Renovasi Rumah);Perorangan;3950000;5;48;0;9;1;0;Deal
+SPH-2024-214;Toko Abadi Jaya Lampu;Toko Listrik;12100000;5;80;12;33;0;1;Deal
+SPH-2024-215;PT Surya Kencana Konstruksi;Kontraktor;46000000;22;283;5;33;1;0;Deal
+SPH-2024-216;Toko Abadi Jaya Lampu;Toko Listrik;18600000;7;181;10;33;4;1;Deal
+SPH-2024-217;Toko Listrik Terang Bersama;Toko Listrik;4100000;8;202;5;27;4;1;Deal
+SPH-2024-218;PT Citra Mandiri Teknik;Kontraktor;28600000;24;345;5;4;3;1;Deal
+SPH-2024-219;Bpk. Dedi Kurniawan (Instalasi Kafe);Perorangan;5650000;4;14;0;3;3;0;Batal
+SPH-2024-220;CV Makmur Sentosa;Kontraktor;35400000;19;127;10;14;3;1;Deal
+SPH-2024-221;Bpk. Agus Salim (Gudang Pabrik);Perorangan;6150000;1;50;0;34;1;0;Batal
+SPH-2024-222;Bpk. Agus Salim (Gudang Pabrik);Perorangan;4150000;2;34;2;35;2;0;Batal
+SPH-2024-223;Kantor Kecamatan Sukamaju;Instansi;21000000;7;182;5;20;1;0;Batal
+SPH-2024-224;Toko Listrik Terang Bersama;Toko Listrik;16000000;10;111;12;23;4;0;Batal
+SPH-2024-225;Kantor Kecamatan Sukamaju;Instansi;30500000;12;234;2;23;1;1;Deal
+SPH-2024-226;Toko Listrik Terang Bersama;Toko Listrik;6700000;10;197;10;31;1;0;Deal
+SPH-2024-227;Ibu Maya (Kos-kosan 2 Lantai);Perorangan;5400000;3;13;0;16;1;1;Deal
+SPH-2024-228;Bpk. Dedi Kurniawan (Instalasi Kafe);Perorangan;3650000;1;31;2;31;0;1;Batal
+SPH-2024-229;PT Surya Kencana Konstruksi;Kontraktor;38900000;11;258;10;31;1;1;Batal
+SPH-2024-230;Toko Listrik Terang Bersama;Toko Listrik;15400000;4;196;8;35;0;1;Batal
+SPH-2024-231;Dinas Pekerjaan Umum & Tata Air;Instansi;35200000;18;58;2;32;1;0;Batal
+SPH-2024-232;Toko Listrik Terang Bersama;Toko Listrik;3600000;12;184;5;22;2;0;Batal
+SPH-2024-233;Ibu Maya (Kos-kosan 2 Lantai);Perorangan;6700000;2;37;3;18;1;0;Batal
+SPH-2024-234;Toko Abadi Jaya Lampu;Toko Listrik;13300000;7;213;8;1;1;1;Deal
+SPH-2024-235;RSUD Cipta Sehat;Instansi;35500000;18;247;2;33;2;1;Deal
+SPH-2024-236;CV Makmur Sentosa;Kontraktor;22100000;16;177;3;17;3;1;Deal
+SPH-2024-237;Kantor Kecamatan Sukamaju;Instansi;24300000;15;45;2;24;1;0;Deal
+SPH-2024-238;CV Makmur Sentosa;Kontraktor;23300000;22;410;7;8;3;1;Deal
+SPH-2024-239;Toko Listrik Terang Bersama;Toko Listrik;9800000;5;152;8;30;4;1;Deal
+SPH-2024-240;Ibu Maya (Kos-kosan 2 Lantai);Perorangan;6200000;6;18;0;6;3;0;Deal
+SPH-2024-241;TB Sumber Rezeki Material;Toko Listrik;14500000;3;242;8;35;1;1;Deal
+SPH-2024-242;Bpk. Dedi Kurniawan (Instalasi Kafe);Perorangan;5900000;6;42;3;6;3;0;Deal
+SPH-2024-243;CV Sinar Terang Abadi;Kontraktor;37800000;20;338;3;30;2;1;Batal
+SPH-2024-244;Toko Listrik Bintang 99;Toko Listrik;2900000;6;178;5;3;2;1;Deal
+SPH-2024-245;PT Wijaya Prima Elektrik;Kontraktor;16200000;8;291;3;19;3;1;Deal
+SPH-2024-246;PT Surya Kencana Konstruksi;Kontraktor;50300000;19;241;10;29;3;0;Deal
+SPH-2024-247;Ibu Maya (Kos-kosan 2 Lantai);Perorangan;6600000;1;16;3;34;1;1;Batal
+SPH-2024-248;SMK Negeri 1 Bidang Elektro;Instansi;33800000;8;277;5;35;3;0;Batal
+SPH-2024-249;SMK Negeri 1 Bidang Elektro;Instansi;25400000;8;136;5;8;1;1;Deal
+SPH-2024-250;Bpk. H. Hendra (Proyek Ruko);Perorangan;6850000;1;20;0;5;1;0;Batal
