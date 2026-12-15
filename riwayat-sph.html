@@ -699,7 +699,7 @@
         }
 
         // ===== Fitur Prediksi Konversi SPH =====
-        // Utama: model Random Forest lewat API Flask (backend/app.py, http://127.0.0.1:5000).
+        // Utama: model Random Forest lewat API Python (Vercel /api/predict saat online, atau Flask lokal http://127.0.0.1:5000).
         // Cadangan: jika server tidak aktif, dipakai skor aturan sederhana dan labelnya ditampilkan jujur.
         async function prediksiSPH(id) {
             const semua = getStoredData();
@@ -772,19 +772,38 @@
             modal.classList.remove('hidden');
 
             try {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 1000);
+                const isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+                const endpoints = isLocal
+                    ? [
+                        { url: "http://127.0.0.1:5000/api/predict", timeout: 2500 },
+                        ...(location.protocol !== 'file:' ? [{ url: "/api/predict", timeout: 15000 }] : [])
+                    ]
+                    : [{ url: "/api/predict", timeout: 15000 }];
 
-                const response = await fetch("http://127.0.0.1:5000/api/predict", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(payload),
-                    signal: controller.signal
-                });
-                clearTimeout(timeoutId);
-
-                const hasil = await response.json();
-                if (!hasil.success) throw new Error(hasil.error || "Gagal");
+                let hasil = null;
+                let lastErr = null;
+                for (const ep of endpoints) {
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), ep.timeout);
+                    try {
+                        const response = await fetch(ep.url, {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify(payload),
+                            signal: controller.signal
+                        });
+                        clearTimeout(timeoutId);
+                        if (!response.ok) throw new Error("HTTP " + response.status);
+                        const parsed = await response.json();
+                        if (!parsed || !parsed.success) throw new Error((parsed && parsed.error) || "Gagal");
+                        hasil = parsed;
+                        break;
+                    } catch (e) {
+                        clearTimeout(timeoutId);
+                        lastErr = e;
+                    }
+                }
+                if (!hasil) throw lastErr || new Error("Gagal menghubungi API Random Forest");
 
                 renderModalHasil(item, payload, hasil);
             } catch (err) {
