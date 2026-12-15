@@ -1,0 +1,9 @@
+# Jangan publikasikan file backend, skripsi, dan skema database ke Vercel
+backend/
+data_skripsi/
+apps-script-inventory/
+supabase_schema.sql
+*.pdf
+.vscode/
+.git/
+README.md
